@@ -1,0 +1,1958 @@
+{
+  "total": 128,
+  "correct": 120,
+  "accuracy": 0.9375,
+  "truncated": 8,
+  "per_domain": {
+    "code": {
+      "n": 32,
+      "correct": 27,
+      "accuracy": 0.8438,
+      "truncated": 5,
+      "mean_gen_tokens": 449.4
+    },
+    "en_math": {
+      "n": 32,
+      "correct": 31,
+      "accuracy": 0.9688,
+      "truncated": 0,
+      "mean_gen_tokens": 204.7
+    },
+    "ja": {
+      "n": 32,
+      "correct": 30,
+      "accuracy": 0.9375,
+      "truncated": 3,
+      "mean_gen_tokens": 189.5
+    },
+    "tools_official": {
+      "n": 32,
+      "correct": 32,
+      "accuracy": 1.0,
+      "truncated": 0,
+      "mean_gen_tokens": 60.9
+    }
+  },
+  "records": [
+    {
+      "task_id": "ja-belebele-00",
+      "domain": "ja",
+      "gen_len": 69,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "A",
+        "expected": "A"
+      },
+      "text_preview": "[THINK]I will respond in Japanese, choose the option that is not appropriate. Text says piano unlike accordion no need to strike keys with force to produce volume. A contradicts. B supported, C supported, D supported. Respond with the exact format \"最終回答: A\". Could just respond. Ensure no extra.[/THINK]最終回答: A</s>"
+    },
+    {
+      "task_id": "ja-belebele-01",
+      "domain": "ja",
+      "gen_len": 1024,
+      "truncated": true,
+      "correct": true,
+      "detail": {
+        "pred": "A",
+        "expected": "A"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose A/B/C/D. Text: to increase volume, move bellows strongly or quickly. Options A 速度く弾く likely typo \"速く弾く\" (play quickly), B 強く弾く (play strongly). Both? Question singular most appropriate. Should infer perhaps A? I'll examine Japanese: \"アコーディオンを弾くときに音量を上げるには、蛇腹を強く、または速く動かします。\" Options A: 速度く弾く (probably 速く弾く), B: 強く弾く, C: 圧を弱める, D: 指の動きを減らす. Both A and B co"
+    },
+    {
+      "task_id": "ja-belebele-02",
+      "domain": "ja",
+      "gen_len": 38,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "B",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I will respond in Japanese, choose B. I'll respond with the exact final response format. Could just \"最終回答: B\". Ensure no extra.[/THINK]最終回答: B</s>"
+    },
+    {
+      "task_id": "ja-belebele-03",
+      "domain": "ja",
+      "gen_len": 112,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "B",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose the most appropriate option. Should analyze text. Question: According to content, possible problem when converting movie to DVD format? A image not fitting whole screen, B partially cut subtitles, C image displayed whole screen, D cut border lines. Text overscan cuts top bottom left right borders, subtitles too low may not fully display. Most direct B 部分"
+    },
+    {
+      "task_id": "ja-belebele-04",
+      "domain": "ja",
+      "gen_len": 55,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I'll respond in Japanese, choose C. I'll respond with the exact final response format. Text says British garrison at Bordentown. Question where stationed. C. I'll respond with just the final response. Ensure spelling irrelevant.[/THINK]最終回答: C</s>"
+    },
+    {
+      "task_id": "ja-belebele-05",
+      "domain": "ja",
+      "gen_len": 58,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "D",
+        "expected": "D"
+      },
+      "text_preview": "[THINK]I will respond in Japanese, choose D. Should carefully parse: handwritten draft signed by President John Hancock and Secretary Charles Thomson. Options D Charles Thomson. Must end exact \"最終回答: X\". Could just respond. Make sure no extra.[/THINK]最終回答: D</s>"
+    },
+    {
+      "task_id": "ja-belebele-06",
+      "domain": "ja",
+      "gen_len": 80,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I will respond in Japanese, choose C London. Should understand question \"最終的に到着した\" among locations. Text: one copy sent to Washington July 6 read NY July 9; another arrived London Aug 10. So final arrival London. I'll respond with the exact final response format. Could just \"最終回答: C\". Ensure no extra.[/THINK]最終回答: C</s>"
+    },
+    {
+      "task_id": "ja-belebele-07",
+      "domain": "ja",
+      "gen_len": 92,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "A",
+        "expected": "A"
+      },
+      "text_preview": "[THINK]I'll respond in Japanese. Should read passage. Question: スターク大佐の部隊はどこに陣地を構えたでしょう? Text: スタークの兵士たちは入植者陣地の北端側フェンス沿いに陣地を構えました。 A. I'll respond with the final format exactly \"最終回答: A\". Could just respond. Ensure no extra.[/THINK]最終回答: A</s>"
+    },
+    {
+      "task_id": "ja-belebele-08",
+      "domain": "ja",
+      "gen_len": 73,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I'll respond in Japanese, choose C. Should read: \"干潮時に半島の北東に沿ってミスティック川に沿って隙間が開くと、彼らはすかさず...\" So during low tide. Respond with the required format. Could just respond. Ensure \"最終回答: C\".[/THINK]最終回答: C</s>"
+    },
+    {
+      "task_id": "ja-belebele-09",
+      "domain": "ja",
+      "gen_len": 48,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "D",
+        "expected": "D"
+      },
+      "text_preview": "[THINK]I should respond in Japanese likely just final response D. Should analyze text: most turbulent era Three Kingdoms. User requests final response format. I should output 最終回答: D. Ensure no extra.[/THINK]最終回答: D</s>"
+    },
+    {
+      "task_id": "ja-belebele-10",
+      "domain": "ja",
+      "gen_len": 88,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "B",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose B. Should analyze text: nomadic stage begins when available food decreases. A night make nests? They camp during day, temporary nests rebuilt daily. C 17 days later? no. D day move? night. B food supply low correct. I'll respond with the exact final response: B. Could just output. Ensure \"最終回答: B\".[/THINK]最終回答: B</s>"
+    },
+    {
+      "task_id": "ja-belebele-11",
+      "domain": "ja",
+      "gen_len": 64,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I will respond in Japanese, choose C. Should read text: nomadic stage temporary nests rebuilt daily. A night moving not nest. B no nest false. D same nest false. C. Must end exact 最終回答: C. Could just respond. Ensure no extra.[/THINK]最終回答: C</s>"
+    },
+    {
+      "task_id": "ja-belebele-12",
+      "domain": "ja",
+      "gen_len": 179,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose. Should parse text. Question: \"外的な合図がある場合でも、継続されるのは次のうちどれでしょうか?\" Even when external cues exist, what continues? Text: body clocks are autonomous oscillators that continue to circulate freely for a certain period even in absence of external cues. But question says \"外的な合図がある場合でも\" perhaps mistranslation: even in presence? I'll inspect options. A endogenous "
+    },
+    {
+      "task_id": "ja-belebele-13",
+      "domain": "ja",
+      "gen_len": 87,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "D",
+        "expected": "D"
+      },
+      "text_preview": "[THINK]I will respond in Japanese likely just final response D. Should parse: question asks term describing individuals showing distribution of specific phenotypic trait. Text: monomorphic if all same, polymorphic if multiple variants. Options A 単形質, B 生物, C 種, D 多形質. Correct D. Must end exactly \"最終回答: D\". Could just output. Ensure no extra.[/THINK]最終回答: D</s>"
+    },
+    {
+      "task_id": "ja-belebele-14",
+      "domain": "ja",
+      "gen_len": 67,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "B",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose B. Should understand text: 集団 means group of specific species organisms in geographic range. Question correct term for organisms staying in specific range. B 集団. I'll respond with the final response format, perhaps just \"最終回答: B\". Ensure no extra.[/THINK]最終回答: B</s>"
+    },
+    {
+      "task_id": "ja-belebele-15",
+      "domain": "ja",
+      "gen_len": 63,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose C. Should analyze text: activities hunting fishing photography birdwatching park visits ecosystem info. A hiking waterfall perhaps nature, B wildflower photography, D fly fishing. C science museum not nature interaction. Respond exactly 最終回答: C.[/THINK]最終回答: C</s>"
+    },
+    {
+      "task_id": "ja-belebele-16",
+      "domain": "ja",
+      "gen_len": 89,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "B",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I will respond in Japanese, likely just B with the required final response. Should analyze text: \"誰もが自家用車をベースにした輸送系と何らかの形でつながり、それを支えています\" transportation system based on private cars. Question basis transportation system. B. I'll respond exactly \"最終回答: B\". Could include no extra. Ensure final response.[/THINK]最終回答: B</s>"
+    },
+    {
+      "task_id": "ja-belebele-17",
+      "domain": "ja",
+      "gen_len": 68,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I'll respond in Japanese likely just final response C. Should read: nucleus orbited by electrons, negative charge. Must end exact \"最終回答: X\". Could concise explanation then final. Ensure no issue.[/THINK]核を周回するのは電子であり、電子は負電荷を帯びています。\n\n最終回答: C</s>"
+    },
+    {
+      "task_id": "ja-belebele-18",
+      "domain": "ja",
+      "gen_len": 48,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "A",
+        "expected": "A"
+      },
+      "text_preview": "[THINK]I'll respond in Japanese likely just final response A. Should read: nucleus consists neutrons and protons. A. Must end exact \"最終回答: A\". Could simply output. Ensure no extra.[/THINK]最終回答: A</s>"
+    },
+    {
+      "task_id": "ja-belebele-19",
+      "domain": "ja",
+      "gen_len": 87,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I should respond in Japanese likely just final response. Should determine 5-bit binary example: C 10010 length 5, B 12001 includes 2 invalid binary, A 4 bits, D 6 bits. C. Must end exact \"最終回答: C\". Could concise explanation then final. User asks choose and final format. I can just respond. Ensure no extra after.[/THINK]最終回答: C</s>"
+    },
+    {
+      "task_id": "ja-belebele-20",
+      "domain": "ja",
+      "gen_len": 56,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "A",
+        "expected": "A"
+      },
+      "text_preview": "[THINK]I'll respond in Japanese likely just final response A. Should read: binary numbers called bits in computer terminology. Question another name for binary number? A ビット. Must end exact \"最終回答: X\". Could just output. Ensure no extra.[/THINK]最終回答: A</s>"
+    },
+    {
+      "task_id": "ja-belebele-21",
+      "domain": "ja",
+      "gen_len": 1024,
+      "truncated": true,
+      "correct": false,
+      "detail": {
+        "pred": "A",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose the option not mentioned. Should analyze carefully. Text: blogs improve writing, grammar spelling initially careless but readers cause change, students most critical readers, improve to avoid criticism. Also writing makes students more familiar with world around them, smarter interesting. Promotes collaboration, expands learning beyond traditional class."
+    },
+    {
+      "task_id": "ja-belebele-22",
+      "domain": "ja",
+      "gen_len": 205,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "B",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose most appropriate. Should analyze text. Question: \"生徒にとってライティングスキル向上の動機となるのは、次のどのブログの側面でしょうか?\" Which aspect of blog motivates writing skill improvement for students? Text: students begin to improve writing to avoid criticism because readers. Also need to attract audience's interest makes students smarter. Options:\nA frequent exposure to internet materials"
+    },
+    {
+      "task_id": "ja-belebele-23",
+      "domain": "ja",
+      "gen_len": 62,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "B",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose B. I'll respond with the exact final response format. Should analyze: asynchronous benefits include internet resources, flexible time, pace control, anytime questions but not face-to-face. B. I'll respond with just \"最終回答: B\".[/THINK]最終回答: B</s>"
+    },
+    {
+      "task_id": "ja-belebele-24",
+      "domain": "ja",
+      "gen_len": 492,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I should respond in Japanese likely. Should parse question carefully. Text: asynchronous communication promotes reflection and response time. Students can work at own pace, control pace of instructional information. Flex time possible, time constraints reduced. Internet/web access info anytime. Students can ask instructor anytime, quick response. Question: \"前述の内容によると、生徒にとって融通が利かない非同期コミュニケーシ"
+    },
+    {
+      "task_id": "ja-belebele-25",
+      "domain": "ja",
+      "gen_len": 187,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "D",
+        "expected": "D"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose the option not mentioned. Text mentions 地下牢の穴 A, 馬上槍試合 B, アーサー王の騎士 C? 騎士道 not explicitly, D 騎士団 not. Should determine most appropriate. Question: 中世の城に関連するものとして、文中で言及されていないのは次のうちのどれでしょう? A 地下牢の穴 mentioned. B 馬上槍試合 mentioned. C 騎士道? Text says アーサー王の騎士の姿, not騎士道. D 騎士団 not. Both C and D unmentioned literally. Should infer intended distinction: C knighthood"
+    },
+    {
+      "task_id": "ja-belebele-26",
+      "domain": "ja",
+      "gen_len": 139,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I should respond in Japanese. Should analyze text. Question: about smells/sounds evoked at castle ruins, which not mentioned? A war, B fear, C banquet, D hoof. Text: \"遠い昔の戦いの音や匂い\" = sounds/smells of battles in distant past. \"石畳を打つひづめの音\" = hoofbeats. \"地下牢の穴から恐怖の匂い\" = smell of fear. Banquet (宴) not mentioned. So C. I'll respond with the final response format, perhaps concise. Ensure final res"
+    },
+    {
+      "task_id": "ja-belebele-27",
+      "domain": "ja",
+      "gen_len": 154,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "B",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose most appropriate. Should analyze text. Text: typical castle of era Kirby Mowsley? Looks like fortified mansion rather than castle. Large glass windows and thin walls couldn't withstand long determined attack. Construction began 1480s by Lord Hastings, country relatively peaceful, defense needed only to protect from small groups of wandering raiders. Ques"
+    },
+    {
+      "task_id": "ja-belebele-28",
+      "domain": "ja",
+      "gen_len": 1024,
+      "truncated": true,
+      "correct": false,
+      "detail": {
+        "pred": "A",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose most appropriate. Should parse question: \"文中で説明された時代には異質と考えられたカービー・マクスロー城の構造的特徴は、次のうちどれでしょう?\" Structural features considered out of place in era. Text: typical castle of this era Kirby Mowsley Castle looks more fortified mansion than castle. Its large glass windows and thin walls could not withstand long sustained attack. Construction began 1480s by Lord"
+    },
+    {
+      "task_id": "ja-belebele-29",
+      "domain": "ja",
+      "gen_len": 70,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "D",
+        "expected": "D"
+      },
+      "text_preview": "[THINK]I'll respond in Japanese likely just final response D. Should analyze text: winter cross country and gym upper body best prep. Options A summer wrong, B speed wrong, C 3 min irrelevant, D gym upper body correct. Must end exact \"最終回答: D\". Could just output. Ensure no extra.[/THINK]最終回答: D</s>"
+    },
+    {
+      "task_id": "ja-belebele-30",
+      "domain": "ja",
+      "gen_len": 51,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "B",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose B. I'll respond with the exact final response format. Should consider weird translation half mile marathon but text clear. Most important endurance over speed. Respond only \"最終回答: B\".[/THINK]最終回答: B</s>"
+    },
+    {
+      "task_id": "ja-belebele-31",
+      "domain": "ja",
+      "gen_len": 110,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I should respond in Japanese. Should parse. Text: 栄養療法だけで超一流選手が育つわけではありませんが... Question: 選手にとって、栄養療法だけで辿り着けないものは次のうちのどれでしょう? A 成績向上 B 楽しみの増加 C 一流のパフォーマンス D 全般的な健康状態. Most appropriate C. I'll respond with the final response format. Could just \"最終回答: C\". Ensure no extra.[/THINK]最終回答: C</s>"
+    },
+    {
+      "task_id": "code-mbpp-11",
+      "domain": "code",
+      "gen_len": 915,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block. Should interpret remove first and last occurrence of given char from string. Example hello l: occurrences l at indices 2,3. Remove first and last occurrence both? \"heo\" yes removing both l's. If only one occurrence? first and last same, remove it likely. Should clean self-contained function. Could implement find first and last, remove both if distinct, or one i"
+    },
+    {
+      "task_id": "code-mbpp-12",
+      "domain": "code",
+      "gen_len": 157,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python function clean self-contained. Should sort matrix ascending according sum rows. Interface example. Could define sort_matrix(matrix): return sorted(matrix, key=sum). Perhaps handle list. Clean. Only code. Ensure no extra. Could include docstring? Fine. Use sorted(matrix, key=lambda row: sum(row)). Self-contained. Type hints optional. Should not mutate. Ret"
+    },
+    {
+      "task_id": "code-mbpp-14",
+      "domain": "code",
+      "gen_len": 215,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should respond only code block. Should infer triangular prism volume formula. Example 10,8,6 -> 240. Could be base area? Triangular prism volume = 1/2 * base * height * length. If inputs base=10 height=8 length=6 => 1/2*10*8*6=240 yes. So function find_Volume(base, height, length): return base*height*length/2. Clean self-contained. Could include docstring. Only code. Ensure assert example"
+    },
+    {
+      "task_id": "code-mbpp-16",
+      "domain": "code",
+      "gen_len": 739,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should respond only code block. Should interpret task: returns true if input string contains sequences of lowercase letters joined with underscore and false otherwise. Example \"aab_cbbbc\" true. Should decide regex full match? \"contains sequences\" could mean at least one sequence of lowercase letters joined underscore. Should clean self-contained function. Could use re.fullmatch(r\"[a-z]+(?"
+    },
+    {
+      "task_id": "code-mbpp-17",
+      "domain": "code",
+      "gen_len": 96,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python function clean self-contained. Should consider perimeter square side length. def square_perimeter(side_length): return 4 * side_length. Could include docstring? Only code. Ensure assert example perhaps not necessary. User wants function. Return only solution inside code block. Simple.[/THINK]```python\ndef square_perimeter(side_length):\n    \"\"\"Return the p"
+    },
+    {
+      "task_id": "code-mbpp-18",
+      "domain": "code",
+      "gen_len": 145,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should produce only code block Python function. Should understand task remove chars from first string present in second. Example \"probasscurve\", \"pros\" -> remove p,r,o,s. I'll verify: p r o b a s s c u r v e -> b a c u v e = bacuve yes. Function clean self-contained. Could use set and join. Return only code. Perhaps type hints docstring optional. Ensure no extra.[/THINK]```python\ndef remo"
+    },
+    {
+      "task_id": "code-mbpp-19",
+      "domain": "code",
+      "gen_len": 120,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python self-contained function. Should infer name test_duplicate. Should handle array integers duplicates. Clean. Could use len(set(arr)) != len(arr). Interface example assert test_duplicate(([1,2,3,4,5]))==False weird extra parentheses but okay. Function def test_duplicate(arr): return len(arr) != len(set(arr)). Self-contained. Only code.[/THINK]```python\ndef t"
+    },
+    {
+      "task_id": "code-mbpp-20",
+      "domain": "code",
+      "gen_len": 603,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should solve. Should infer woodball? \"woodall\" likely Woodall numbers: n = 2^n * k - 1? Woodall numbers W_n = n 2^n - 1. Check 383: n=3? 3*2^3 -1 =23, n=4 4*16-1=63, n=5 5*32-1=159, n=6 6*64-1=383 yes. Function is_woodall. Should clean self-contained. Could iterate n until n*2^n -1 > number. Handle non-int? Given number. Return bool. Should only code block. Could use while. Ensure 383 tru"
+    },
+    {
+      "task_id": "code-mbpp-56",
+      "domain": "code",
+      "gen_len": 1024,
+      "truncated": true,
+      "correct": false,
+      "detail": {
+        "rc": 1,
+        "err": "                                                                                        ^\nSyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers\n"
+      },
+      "text_preview": "[THINK]I should solve. Should understand task: check if given number is one less than twice its reverse. Should define reverse digits, e.g. 70 reverse 07 = 7? Twice reverse 14, one less 13, 70 false. Should find numbers satisfying n = 2*reverse(n) - 1. Examples? 21 reverse 12, twice 24 -1=23 no. 12 reverse21, 42-1=41 no. Perhaps 70? false. Should derive possible numbers. Single digit? n=2*n-1 => n"
+    },
+    {
+      "task_id": "code-mbpp-57",
+      "domain": "code",
+      "gen_len": 234,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should respond only code block Python self-contained function. Should think requirements largest number formed with list digits. Example [1,2,3] ->321. Should handle digits 0-9, duplicates, empty? Could return 0 for empty perhaps. Should clean. Could sort digits descending and join, int. Leading zeros? Largest number with digits, e.g. [0,1,2] ->210, [0,0,1] ->100. If all zeros, int(\"000\")"
+    },
+    {
+      "task_id": "code-mbpp-58",
+      "domain": "code",
+      "gen_len": 193,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python function clean self-contained. Should interpret opposite signs. Function opposite_Signs(a,b): return a*b < 0 perhaps zero? Opposite sign or not, zero has no sign. Could use (a > 0 and b < 0) or (a < 0 and b > 0), handles zero false. Should include assert example? Self-contained function only perhaps docstring. Return code. Ensure exact interface. Could si"
+    },
+    {
+      "task_id": "code-mbpp-59",
+      "domain": "code",
+      "gen_len": 132,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I need to respond only code block Python function. Should derive nth octagonal number formula n(3n-2): n=5 ->5*(15-2)=65. Clean self-contained. Could include validation? Task simple. Function def is_octagonal(n): return n*(3*n-2). Perhaps type hints docstring. Only code. Ensure assert example. No extra.[/THINK]```python\ndef is_octagonal(n: int) -> int:\n    \"\"\"Return the nth octagonal number"
+    },
+    {
+      "task_id": "code-mbpp-61",
+      "domain": "code",
+      "gen_len": 1024,
+      "truncated": true,
+      "correct": false,
+      "detail": {
+        "rc": 1,
+        "err": "  File \"/tmp/tmpu44pjttk.py\", line 1\n    ```\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "text_preview": "[THINK]I should solve. Should understand task: count substrings with sum digits equal length. Example '112112' ==6. Should derive. Substrings contiguous, digits sum = length. For length 1: digit 1 qualifies. String 1 1 2 1 1 2. Ones at positions 1,2,4,5 =4. Length 2: sum=2 means both digits 1. Substrings \"11\" at positions 1-2 and 4-5 =2. Total 6. Other lengths impossible because digits positive an"
+    },
+    {
+      "task_id": "code-mbpp-62",
+      "domain": "code",
+      "gen_len": 123,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python function clean self-contained. Should consider empty list? Task simple. Could use min. Function smallest_num(numbers): return min(numbers). Perhaps raise ValueError empty naturally. Type hints optional. Only code. Ensure assert example perhaps include? User requests function, no tests necessary. Could include docstring. Clean self-contained. Use def small"
+    },
+    {
+      "task_id": "code-mbpp-63",
+      "domain": "code",
+      "gen_len": 375,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should solve. Should infer maximum difference between available pairs in tuple list. Example pairs (3,5) diff2, (1,7) diff6, (10,3) diff7, (1,2) diff1 => max 7. So max absolute difference within each pair. Function clean self-contained. Could use max(abs(a-b) for a,b in pairs). Empty? Perhaps return 0 or raise ValueError. Required only code block. Should consider \"available pairs\" perhaps"
+    },
+    {
+      "task_id": "code-mbpp-64",
+      "domain": "code",
+      "gen_len": 250,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python function clean self-contained. Should sort list tuples second value. Could def subject_marks(subjects): return sorted(subjects, key=lambda item: item[1]). Include example? User asks function only. Could include assert? Self-contained perhaps function and example optional. Return only code. Ensure no extra. Use type hints? Clean. def subject_marks(subjects"
+    },
+    {
+      "task_id": "code-mbpp-65",
+      "domain": "code",
+      "gen_len": 247,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python self-contained function flatten list sum all elements. Should consider nested lists arbitrary depth, perhaps tuples? Task list. Clean function recursive_list_sum. Could implement recursive helper. Should assert example perhaps include? User requests function, only solution. I can include docstring and type hints. Should handle nested lists, sum elements. "
+    },
+    {
+      "task_id": "code-mbpp-66",
+      "domain": "code",
+      "gen_len": 143,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block. Should clean self-contained function count positive numbers list. Could def pos_count(numbers): return sum(1 for number in numbers if number > 0). Include assert? User asks function, required interface example. Could include function and assert perhaps okay. Only Python solution. Should consider bool? Positive numbers >0. Simple. Type hints optional. Self-conta"
+    },
+    {
+      "task_id": "code-mbpp-67",
+      "domain": "code",
+      "gen_len": 1024,
+      "truncated": true,
+      "correct": false,
+      "detail": {
+        "rc": 1,
+        "err": "                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 1)\n"
+      },
+      "text_preview": "[THINK]I should respond only code block Python function. Should interpret task: \"Write a function to find the number of ways to partition a set of Bell numbers. Required interface example: assert bell_number(2)==2\". Should implement Bell numbers. Clean self-contained. Could use recurrence Bell triangle or dynamic programming. Should handle n nonnegative integer perhaps. bell_number(2)=2. Bell numb"
+    },
+    {
+      "task_id": "code-mbpp-68",
+      "domain": "code",
+      "gen_len": 244,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python function clean self-contained. Should decide monotonic increasing or decreasing non-strict. Handle array list numbers. Could use all pairwise. Function is_Monotonic(arr): return all(x<=y...) or all(x>=y...). Empty/single true. Could concise. Type hints optional. Ensure assert example. Only code. Perhaps docstring. Use Sequence? self-contained no imports. "
+    },
+    {
+      "task_id": "code-mbpp-69",
+      "domain": "code",
+      "gen_len": 286,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should respond only code block Python function clean self-contained. Should interpret sublist contiguous? Example [2,4,3,5,7], [3,7] false because not contiguous. Should implement contains given sublist. Could use any(window == sublist). Handle empty sublist convention true. Function is_sublist. Should have no extra. Could simple:\n\ndef is_sublist(lst, sublist):\n    if not sublist:\n       "
+    },
+    {
+      "task_id": "code-mbpp-70",
+      "domain": "code",
+      "gen_len": 146,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block. Should write clean self-contained function get_equal checks all tuples equal length. Could use all(len(t)==len(tuples[0]) for t in tuples) but empty? all given tuples vacuously true. Should handle iterable? Simple. def get_equal(tuples): return len({len(t) for t in tuples}) <= 1. This handles empty true. Clean. Type hints optional. Return only code. Ensure asse"
+    },
+    {
+      "task_id": "code-mbpp-71",
+      "domain": "code",
+      "gen_len": 1024,
+      "truncated": true,
+      "correct": false,
+      "detail": {
+        "rc": 1,
+        "err": "                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 1)\n"
+      },
+      "text_preview": "[THINK]I'll respond only code block Python function comb_sort sorting list. Should clean self-contained. Could implement comb sort or simply sorted? Task likely expects comb sort. I should provide function with docstring perhaps. Make sure interface. Comb sort algorithm. Return only code. Should decide robust type list elements comparable. Implement comb_sort(values): result = list(values) perhaps"
+    },
+    {
+      "task_id": "code-mbpp-72",
+      "domain": "code",
+      "gen_len": 934,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should solve. Should understand math: number can be represented as difference of two squares. Should infer expected behavior. Difference of two squares a^2 - b^2 = (a-b)(a+b). Any integer? Numbers congruent 1 or 2 mod4? I'll recall: n expressible as difference of two squares iff n not congruent 2 mod 4, except? n=1:1^2-0^2. n=2 impossible. n=3:2^2-1^2. n=4:2^2-0^2. n=5:3^2-2^2. n=6 imposs"
+    },
+    {
+      "task_id": "code-mbpp-74",
+      "domain": "code",
+      "gen_len": 1004,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should respond only code block Python function. Should infer task: check whether it follows sequence given in patterns array. Example [\"red\",\"green\",\"green\"], [\"a\",\"b\",\"b\"] True. Should determine intended: same pattern of equality/repetition, not exact values. Should implement clean self-contained. Could map each element to first occurrence index and compare patterns. Should handle arbitr"
+    },
+    {
+      "task_id": "code-mbpp-75",
+      "domain": "code",
+      "gen_len": 248,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should respond only code block Python self-contained function. Should interpret all elements divisible by k. Example list: (6,24,12) all divisible 6 yes; (7,9,6) no; (12,18,21) no. Return list tuples. Should clean function perhaps type hints. Handle k zero? Divisible by k typically k nonzero; could raise ValueError. Simplicity:\n\ndef find_tuples(tuples, k):\n    return [t for t in tuples if"
+    },
+    {
+      "task_id": "code-mbpp-77",
+      "domain": "code",
+      "gen_len": 501,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should respond only code block. Should interpret is_Diff weird. Should write clean self-contained function find whether number divisible by 11. Example assert is_Diff(12345)==False. 12345 /11? 11*1122=12342 remainder3, false. Function name is_Diff. Could implement return number % 11 == 0? But example expects False for non-divisible, so is_Diff returns False if not divisible? Wait task \"fi"
+    },
+    {
+      "task_id": "code-mbpp-79",
+      "domain": "code",
+      "gen_len": 157,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block. Should interpret function word_len returns whether length odd or not? Example Hadoop length 6 even, False. So returns True if odd, False even. Clean self-contained. Could def word_len(word): return len(word) % 2 == 1. Perhaps type hints docstring. Only code. Ensure assert example. User asks function. Could include assert? Usually solution just function. Self-co"
+    },
+    {
+      "task_id": "code-mbpp-80",
+      "domain": "code",
+      "gen_len": 267,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block. Should derive nth tetrahedral number n(n+1)(n+2)/6? Check n=1:1, n=2:4, n=3:10, n=4:20, n=5:35 yes formula n(n+1)(n+2)//6. Clean self-contained function. Could include docstring, validation? Task simple. Return only code. Ensure assert example. Function def tetrahedral_number(n: int) -> int: return n * (n + 1) * (n + 2) // 6. Perhaps positive n validation? Clea"
+    },
+    {
+      "task_id": "code-mbpp-82",
+      "domain": "code",
+      "gen_len": 152,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python self-contained function volume sphere. Should infer radius 10 volume 4/3 pi r^3 = 4188.790204786391. Use math.pi. Clean. Could include docstring? Only function. Ensure assert example works. def volume_sphere(radius): return 4/3 * math.pi * radius**3 perhaps 4 * math.pi * radius**3 / 3. Self-contained import math. Could validate? Not needed. Return only co"
+    },
+    {
+      "task_id": "code-mbpp-83",
+      "domain": "code",
+      "gen_len": 1024,
+      "truncated": true,
+      "correct": false,
+      "detail": {
+        "rc": 1,
+        "err": "                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 9)\n"
+      },
+      "text_preview": "[THINK]I should solve. Should understand task: find character made by adding ASCII value all chars string modulo 26. Example abc ASCII 97+98+99=294. 294 mod26 = 8? 26*11=286 remainder8. Character? likely 'i' if mapping 0->a? 8 -> i. But expected \"f\" doesn't match. Perhaps ASCII values sum modulo 26 then character with ASCII? 294 %26 =8, not f. Perhaps they mean sum of ASCII values of characters mo"
+    },
+    {
+      "task_id": "code-mbpp-84",
+      "domain": "code",
+      "gen_len": 635,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should solve nth number in Newman Conway sequence. Should understand sequence. Newman-Conway sequence: a(1)=1, a(2)=2? Recurrence a(n)=a(a(n-1))+a(n-a(n-1)), n>2? I'll recall. Newman-Conway sequence: 1,1,2,2,3,4,4,4,5,6,7,7,8,8,8,8,9,...? I'll check. Sequence A002487? Hofstadter? Newman-Conway sequence: a(1)=1, a(2)=1, a(n)=a(a(n-1))+a(n-a(n-1)). Values: n1 1, n2 1, n3 2, n4 2, n5 3, n6 4"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-00",
+      "domain": "en_math",
+      "gen_len": 154,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "18",
+        "expected": "18"
+      },
+      "text_preview": "[THINK]I'll solve step by step. 16 eggs/day, eats 3, bakes with 4, remainder 16-3-4=9. Sells 9 at $2 = $18. I'll end with a single line Final Answer: 18. Could concise steps. Ensure no dollar sign in response? Format number. Respond.[/THINK]1. Janet starts with **16 eggs** each day.\n2. She uses **3 eggs** for breakfast and **4 eggs** for muffins.\n3. Eggs remaining: \\(16 - 3 - 4 = 9\\).\n4. She sells"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-01",
+      "domain": "en_math",
+      "gen_len": 128,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "3",
+        "expected": "3"
+      },
+      "text_preview": "[THINK]I'll respond step by step, ending with a single line Final Answer: <number>. Problem robe takes 2 bolts blue and half that much white = 1. Total 3. Keep it concise. Ensure final line exact. Could say Blue fiber: 2 bolts. White fiber: half of 2 = 1 bolt. Total: 2 + 1 = 3 bolts. Final Answer: 3.[/THINK]- Blue fiber: 2 bolts  \n- White fiber: half of 2 = 1 bolt  \n- Total: 2 + 1 = 3 bolts  \n\nFin"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-02",
+      "domain": "en_math",
+      "gen_len": 403,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "70000",
+        "expected": "70000"
+      },
+      "text_preview": "[THINK]I'll solve. Should carefully interpret. Buys 80k, repairs 50k total cost 130k. Increased value by 150% ambiguous: value after repairs = original value + 150% of original = 80k + 120k = 200k. Profit = 200k - 130k = 70k. Alternative increased value by 150% means new value 150% of original = 120k, profit negative? Typical GSM8K problem: Josh decides to try flipping a house. He buys a house for"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-03",
+      "domain": "en_math",
+      "gen_len": 127,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "540",
+        "expected": "540"
+      },
+      "text_preview": "[THINK]I'll respond step by step and end with the exact final answer line. Compute 3 sprints 3 times =9 sprints, 60m each =540. Should be concise. Ensure final line Final Answer: 540. Could explain 3*3=9, 9*60=540. No units in final number.[/THINK]1. James runs 3 sprints, 3 times a week: \\(3 \\times 3 = 9\\) sprints.\n2. Each sprint is 60 meters: \\(9 \\times 60 = 540\\) meters.\n\nFinal Answer: 540</s>"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-04",
+      "domain": "en_math",
+      "gen_len": 137,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "20",
+        "expected": "20"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Each chicken 3 cups/day, 20 chickens =>60 cups. Morning 15 afternoon25 total40. Final 20 cups. I'll end with a single line Final Answer: 20. Provide concise steps. Ensure no issue.[/THINK]1. Each chicken eats **3 cups** of feed per day.\n2. With **20 chickens**, Wendi needs \\(20 \\times 3 = 60\\) cups per day.\n3. She has already given \\(15 + 25 = 40\\) cups.\n4. Therefor"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-05",
+      "domain": "en_math",
+      "gen_len": 213,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "64",
+        "expected": "64"
+      },
+      "text_preview": "[THINK]I'll solve. Should interpret every second glass costs 60% price. 16 glasses, pairs: first $5 second $3, pair $8, 8 pairs =64. I'll step by step concise and final line exact. Ensure no ambiguity. 16/2=8 second glasses. 8 full price =40, 8 discounted = 8*3=24 total64. Final Answer: 64. Could include dollar? Format number strictly, 64. I'll respond.[/THINK]1. Every second glass costs \\(60\\%\\) "
+    },
+    {
+      "task_id": "en_math-gsm8k-test-06",
+      "domain": "en_math",
+      "gen_len": 136,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "260",
+        "expected": "260"
+      },
+      "text_preview": "[THINK]I'll solve step by step and end exact line. Seattle 20. Charleston 4*20=80. Toulouse twice Charleston=160. Total 20+80+160=260. I'll respond concise steps. Ensure final line Final Answer: 260.[/THINK]1. Seattle has **20 sheep**.\n2. Charleston has 4 times as many as Seattle: \\(4 \\times 20 = 80\\) sheep.\n3. Toulouse has twice as many as Charleston: \\(2 \\times 80 = 160\\) sheep.\n4. Together, the"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-07",
+      "domain": "en_math",
+      "gen_len": 279,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "160",
+        "expected": "160"
+      },
+      "text_preview": "[THINK]I'll solve. Should parse typo \"How load\" likely long. 200 GB file, 2 GB/min. 40% way through = 80 GB downloaded, takes 40 min. Restart 20 min. Restart from beginning, full 200 GB at 2 GB/min =100 min. Total 40+20+100=160 min. Could alternative interpretation: normally download 2 GB/min, 40% through means 80 GB, 40 min, then update 20, restart download from beginning 100 min. Total 160. I'll"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-08",
+      "domain": "en_math",
+      "gen_len": 371,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "45",
+        "expected": "45"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Should carefully parse. John drives 3h at 60 =180 miles away. Turns around. Tries home in 4h: first 2h standstill traffic, no movement. Next half-hour at 30 mph =15 miles toward home. Remaining time of 4h: 4 -2 -0.5 =1.5h at 80 =120 miles toward home. Total return 135 miles. Distance from home =180-135=45 miles. Answer 45. I'll end with a single line exactly Final A"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-09",
+      "domain": "en_math",
+      "gen_len": 195,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "460",
+        "expected": "460"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Regular 40*10=400. Overtime 5 hours at 1.2*10=12, 5*12=60. Total 460. End exact Final Answer: 460 perhaps number no dollar. Make sure the response is a single line. Could include steps concise.[/THINK]1. **Regular pay:** Eliza works 40 regular hours at $10 per hour:  \n   \\(40 \\times 10 = \\$400\\)\n\n2. **Overtime hours:** She worked \\(45 - 40 = 5\\) overtime hours.\n\n3. "
+    },
+    {
+      "task_id": "en_math-gsm8k-test-10",
+      "domain": "en_math",
+      "gen_len": 170,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "366",
+        "expected": "366"
+      },
+      "text_preview": "[THINK]I'll solve step by step. First 60. Second 3*60=180. Third reduced by 30% from second: 180*(1-.3)=126. Total 60+180+126=366. I'll end with a single line exactly Final Answer: 366. Provide concise steps. Ensure no ambiguity reduced by 30% in third month means 30% less than second. Yes.[/THINK]1. **First month:** 60 downloads.\n2. **Second month:** \\(3 \\times 60 = 180\\) downloads.\n3. **Third mo"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-11",
+      "domain": "en_math",
+      "gen_len": 211,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "694",
+        "expected": "694"
+      },
+      "text_preview": "[THINK]I'll solve step by step and end with the exact final answer. Compute 3*68=204, 2*80=160, 6*55=330 total 694. I'll respond concise with steps. Ensure final line Final Answer: 694 perhaps number no dollar? User asks <number>, could 694. I can include $ in explanation but final 694. Should think if any trick? 3 dozen donuts cost $68 per dozen = 204. 2 dozen mini cupcakes $80 per dozen =160. 6 "
+    },
+    {
+      "task_id": "en_math-gsm8k-test-12",
+      "domain": "en_math",
+      "gen_len": 287,
+      "truncated": false,
+      "correct": false,
+      "detail": {
+        "pred": "12",
+        "expected": "13"
+      },
+      "text_preview": "[THINK]I'll solve. Should interpret break even. Annual revenue 7*1.5=10.5. Costs 3, net 7.5. Initial 90. 90/7.5=12 years. Starts earning money after 12 years? At year 12 cumulative net equals cost, no profit yet. Question typical GSM8K? Carlos planting lemon tree cost 90, each year grow 7 lemons sell 1.5, costs 3 a year water feed. How many years before starts earning money? Annual profit 10.5-3=7"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-13",
+      "domain": "en_math",
+      "gen_len": 293,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "18",
+        "expected": "18"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Should carefully parse. Let start x. Sold third at green: x/3, left 2x/3. Sold 2 red: left 2x/3 -2. Orange half of what left: sells half, left half = 5. So before orange left =10. 2x/3 -2 =10 => 2x/3=12 => x=18. Check: start18, green6 left12, red2 left10, orange5 left5. Answer 18. I'll end with a single line exactly Final Answer: 18. Provide steps concise. Ensure no"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-14",
+      "domain": "en_math",
+      "gen_len": 236,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "60",
+        "expected": "60"
+      },
+      "text_preview": "[THINK]I'll solve step by step. 20 students. 20% contemporary =4. Remaining 16. 25% remaining jazz =4. Rest hip-hop 12. Percentage entire =12/20=60%. I'll end with a single line Final Answer: <number>. Number likely 60%? User says strictly number, perhaps 60. Could write Final Answer: 60. Should decide. User requests percentage, answer 60%. But format <number> perhaps 60. I can include 60% in expl"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-15",
+      "domain": "en_math",
+      "gen_len": 175,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "125",
+        "expected": "125"
+      },
+      "text_preview": "[THINK]I'll solve. Should step by step. Jewelry 5000 * 2.5% = 125. Electronics 8000 *1.2%=96. Max profit jewelry 125. End exact Final Answer: 125 perhaps number no dollar? User requests <number>. Could be 125. Should explain. Ensure single line.[/THINK]1. **Jewelry plan:**  \n   Profit = $5,000 × 2.5% = $5,000 × 0.025 = **$125**\n\n2. **Electronic gadgets plan:**  \n   Profit = $8,000 × 1.2% = $8,000 "
+    },
+    {
+      "task_id": "en_math-gsm8k-test-16",
+      "domain": "en_math",
+      "gen_len": 197,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "230",
+        "expected": "230"
+      },
+      "text_preview": "[THINK]I'll solve. Should interpret. Two trains leave same time, both traveling westward 80 miles, next day northwards 150 miles. Distance covered by each train in two days? Likely total distance = 80+150=230 miles. Could be trick asking distance between? Wording \"What's the distance covered by each train in the two days?\" Each travels 80 west and 150 north, total 230. I'll step by step concise. E"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-17",
+      "domain": "en_math",
+      "gen_len": 239,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "57500",
+        "expected": "57500"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Should interpret $30 per hour coach. Teacher 35 h/week *20 =700 weekly. Coach 15*30=450 weekly. Total 1150 weekly. 50 weeks =57,500. Annual salary $57,500. I'll end with a single line strictly Final Answer: <number>. Could number 57500 or $57,500? Format number likely 57500. I should show steps concise. Ensure final line Final Answer: 57500. Could include dollar sig"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-18",
+      "domain": "en_math",
+      "gen_len": 170,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "7",
+        "expected": "7"
+      },
+      "text_preview": "[THINK]I'll solve. Should step by step. Claire makes 3 egg omelet every morning breakfast. 4 weeks = 28 days. 3*28=84 eggs. Dozens =84/12=7. Respond with a single line Final Answer: 7. Should be concise steps. Ensure no ambiguity. Could say 1 week 7 days, 4 weeks 28 days, 84 eggs, 7 dozen. End exact.[/THINK]1. There are \\(4 \\times 7 = 28\\) days in 4 weeks.\n2. Claire uses 3 eggs each day, so she us"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-19",
+      "domain": "en_math",
+      "gen_len": 289,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "6",
+        "expected": "6"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Should carefully compute. Trail 12 miles. First 4 miles in 1 hour, next 2 miles in another hour. Total walked 6 miles in 2 hours. Remaining 6 miles. Wants average speed 4 mph over entire 12 miles, total time = 12/4 = 3 hours. Already 2 hours, remaining time 1 hour. Speed remaining = 6 miles /1 hour = 6 mph. Final Answer: 6. I'll respond step by step concise. Ensure "
+    },
+    {
+      "task_id": "en_math-gsm8k-test-20",
+      "domain": "en_math",
+      "gen_len": 355,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "15",
+        "expected": "15"
+      },
+      "text_preview": "[THINK]I should solve step by step. Should carefully parse. Initial orange 10 L, 2/3 water = 20/3 L water. Pineapple 15 L, 3/5 water = 9 L water. Spill one liter orange drink: assume uniform mixture, water fraction 2/3, so spills 2/3 L water. Remaining orange 9 L, water 6 L. Total remaining 24 L (9+15), water 6+9=15 L. Answer 15. I'll end with a single line strictly Final Answer: 15. Provide steps"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-21",
+      "domain": "en_math",
+      "gen_len": 125,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "14",
+        "expected": "14"
+      },
+      "text_preview": "[THINK]I'll solve. Raymond born 6 years before Samantha. Samantha now 31, Raymond now 37. Raymond had son at age 23, so 37-23=14 years ago. Final Answer: 14. I'll step by step concise. Ensure single line final.[/THINK]1. Raymond is 6 years older than Samantha, so Raymond is now \\(31 + 6 = 37\\) years old.\n2. Raymond had his son when he was 23.\n3. Therefore, his son was born \\(37 - 23 = 14\\) years a"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-22",
+      "domain": "en_math",
+      "gen_len": 171,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "7",
+        "expected": "7"
+      },
+      "text_preview": "[THINK]I'll respond step by step, ending with a single line Final Answer: <number>. Compute 3*1=3, 2*2=4, last 0, total 7. Keep it concise. Ensure final line exactly. Could say First 3 customers: 3 × 1 = 3 DVDs. Next 2: 2 × 2 = 4 DVDs. Last 3: 0 DVDs. Total 3+4=7. Final Answer: 7.[/THINK]- First 3 customers: \\(3 \\times 1 = 3\\) DVDs.\n- Next 2 customers: \\(2 \\times 2 = 4\\) DVDs.\n- Last 3 customers: "
+    },
+    {
+      "task_id": "en_math-gsm8k-test-23",
+      "domain": "en_math",
+      "gen_len": 110,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "8",
+        "expected": "8"
+      },
+      "text_preview": "[THINK]I'll respond step by step, final line exact. Should calculate 4 hours *2 cm =8 cm. Explain 1 to 5 =4 hours, 4*2=8. Final Answer: 8. Ensure single line. Could concise.[/THINK]1. From 1:00 PM to 5:00 PM is **4 hours**.\n2. The candle melts **2 centimeters per hour**.\n3. Total shortening: \\(4 \\times 2 = 8\\) centimeters.\n\nFinal Answer: 8</s>"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-24",
+      "domain": "en_math",
+      "gen_len": 228,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "26",
+        "expected": "26"
+      },
+      "text_preview": "[THINK]I'll solve step by step and end with the exact final answer line. Should compute original price: sale price 19.50 is 75% original. Original = 19.50 / 0.75 = 26. So $26. I'll respond with the number, perhaps 26. User requests <number>, likely 26. Could include dollar? Strictly number, so 26. Should step-by-step concise. Ensure final line Final Answer: 26. Explain discount means paid 75%, equ"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-25",
+      "domain": "en_math",
+      "gen_len": 192,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "2",
+        "expected": "2"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Should compute: chicken 12, milk 5*3=15, apples 4*1.5=6. Sum 33. Total 50, remaining 17. Each pizza 8.50, 17/8.5=2. Respond with a single line Final Answer: 2. Make sure the response ends strictly. Could show steps concise.[/THINK]1. Chicken meal: **$12**\n2. Milk: \\(5 \\times \\$3 = \\$15\\)\n3. Apples: \\(4 \\times \\$1.50 = \\$6\\)\n\nTotal cost of these items:\n\\[\n\\$12 + \\$15"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-26",
+      "domain": "en_math",
+      "gen_len": 163,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "243",
+        "expected": "243"
+      },
+      "text_preview": "[THINK]I'll solve step by step and end with the exact final answer. Compute 3*(16.50+22.50+42)=3*81=243. Or individual: shorts 49.50 pants 67.50 shoes 126 total 243. I'll respond concise. Ensure dollars number 243. Could show steps. Final Answer: 243.[/THINK]1. Cost of shorts: \\(3 \\times \\$16.50 = \\$49.50\\)\n2. Cost of pants: \\(3 \\times \\$22.50 = \\$67.50\\)\n3. Cost of shoes: \\(3 \\times \\$42 = \\$126\\"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-27",
+      "domain": "en_math",
+      "gen_len": 182,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "16",
+        "expected": "16"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Cynthia one serving nightly, 60 days =60 servings. Cartons 15 servings each. 60/15=4 cartons. Cost 4*4=16. Respond with a single line Final Answer: 16 perhaps number no dollar? Strict <number>, likely 16. Could include $16.00? User requests number, use 16. Should step by step concise. Ensure final line exactly.[/THINK]1. Cynthia eats 1 serving per night for 60 days,"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-28",
+      "domain": "en_math",
+      "gen_len": 142,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "25",
+        "expected": "25"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Trip 60 miles. First stop after 20 miles. Second stop 15 miles before end, so at 60-15=45 miles from start. Between stops 45-20=25 miles. I'll end with a single line Final Answer: 25. Provide concise steps. Ensure strict.[/THINK]1. The second stop was 15 miles before the 60-mile trip ended, so it occurred after \\(60 - 15 = 45\\) miles.\n2. The first stop occurred afte"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-29",
+      "domain": "en_math",
+      "gen_len": 150,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "104",
+        "expected": "104"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Heels one 33 other twice 66. Together 99. Boots cost five dollars more than heels together =104. I'll respond with the final line exactly. Provide concise steps. Ensure no ambiguity: two pairs together cost five dollars less than boots, so boots = 99+5=104. Respond.[/THINK]1. One pair of heels costs **$33**.\n2. The other pair costs twice as much: \\(2 \\times 33 = \\$6"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-30",
+      "domain": "en_math",
+      "gen_len": 150,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "109",
+        "expected": "109"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Ratio 7:11 total 18 parts, 162/18=9. Darrell 63 Allen 99. Allen 10 years from now 109. I'll end with a single line Final Answer: 109. Provide concise steps. Ensure no issue.[/THINK]1. The ratio \\(7:11\\) has \\(7 + 11 = 18\\) total parts.\n2. Each part represents \\(162 \\div 18 = 9\\) years.\n3. Allen’s current age is \\(11 \\times 9 = 99\\) years.\n4. Ten years from now, Alle"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-31",
+      "domain": "en_math",
+      "gen_len": 171,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "80",
+        "expected": "80"
+      },
+      "text_preview": "[THINK]I'll solve step by step. First 80. Second 20 more than half first: 40+20=60. Third 25% more than first: 80*1.25=100. Average (80+60+100)/3=240/3=80. I'll end with a single line Final Answer: 80. Provide concise steps.[/THINK]1. First guess: **80**\n2. Second guess: half of 80 is 40, plus 20 gives **60**\n3. Third guess: 25% more than 80 is \\(80 \\times 1.25 = \\mathbf{100}\\)\n\nAverage guess:\n\\[\n"
+    },
+    {
+      "task_id": "tools_official-00",
+      "domain": "tools_official",
+      "gen_len": 59,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "get_weather",
+        "pred_args": {
+          "city": "Sapporo",
+          "unit": "celsius"
+        },
+        "exp_name": "get_weather",
+        "exp_args": {
+          "city": "Sapporo",
+          "unit": "celsius"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user request check weather in Sapporo in celsius. I have tool get_weather. Should call. Then respond based on result. Should use tool.[/THINK][TOOL_CALLS]get_weather[ARGS]{\"city\": \"Sapporo\", \"unit\": \"celsius\"}</s>"
+    },
+    {
+      "task_id": "tools_official-01",
+      "domain": "tools_official",
+      "gen_len": 63,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "get_weather",
+        "pred_args": {
+          "city": "Seattle",
+          "unit": "fahrenheit"
+        },
+        "exp_name": "get_weather",
+        "exp_args": {
+          "city": "Seattle",
+          "unit": "fahrenheit"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user current weather Seattle fahrenheit. Should use get_weather tool. Should call with city Seattle unit fahrenheit. Then respond based result. I have no actual result yet. Call.[/THINK][TOOL_CALLS]get_weather[ARGS]{\"city\": \"Seattle\", \"unit\": \"fahrenheit\"}</s>"
+    },
+    {
+      "task_id": "tools_official-02",
+      "domain": "tools_official",
+      "gen_len": 66,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "get_weather",
+        "pred_args": {
+          "city": "Zurich",
+          "unit": "celsius"
+        },
+        "exp_name": "get_weather",
+        "exp_args": {
+          "city": "Zurich",
+          "unit": "celsius"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user weather Zurich celsius. Should use get_weather tool. Should call with city Zurich unit celsius. Then respond based on tool output. I have no actual output yet. I'll call.[/THINK][TOOL_CALLS]get_weather[ARGS]{\"city\": \"Zurich\", \"unit\": \"celsius\"}</s>"
+    },
+    {
+      "task_id": "tools_official-03",
+      "domain": "tools_official",
+      "gen_len": 63,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "get_weather",
+        "pred_args": {
+          "city": "Austin",
+          "unit": "fahrenheit"
+        },
+        "exp_name": "get_weather",
+        "exp_args": {
+          "city": "Austin",
+          "unit": "fahrenheit"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user request get weather forecast Austin fahrenheit. Should call get_weather city Austin unit fahrenheit. Then respond with tool result. I have no actual tool output yet. I'll call.[/THINK][TOOL_CALLS]get_weather[ARGS]{\"city\": \"Austin\", \"unit\": \"fahrenheit\"}</s>"
+    },
+    {
+      "task_id": "tools_official-04",
+      "domain": "tools_official",
+      "gen_len": 70,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "convert_currency",
+        "pred_args": {
+          "amount": 250,
+          "from_currency": "USD",
+          "to_currency": "JPY"
+        },
+        "exp_name": "convert_currency",
+        "exp_args": {
+          "amount": 250,
+          "from_currency": "USD",
+          "to_currency": "JPY"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user convert 250 USD to JPY. Should use convert_currency tool. I have tool. Should call with amount 250 from USD to JPY. Then respond with result. I'll do.[/THINK][TOOL_CALLS]convert_currency[ARGS]{\"amount\": 250, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}</s>"
+    },
+    {
+      "task_id": "tools_official-05",
+      "domain": "tools_official",
+      "gen_len": 76,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "convert_currency",
+        "pred_args": {
+          "amount": 1200,
+          "from_currency": "EUR",
+          "to_currency": "GBP"
+        },
+        "exp_name": "convert_currency",
+        "exp_args": {
+          "amount": 1200,
+          "from_currency": "EUR",
+          "to_currency": "GBP"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user asking currency conversion 1200 EUR to GBP. I have tool convert_currency. I'll call it. Then respond with result. Should consider no need other tools. Use amount 1200 from EUR to GBP.[/THINK][TOOL_CALLS]convert_currency[ARGS]{\"amount\": 1200, \"from_currency\": \"EUR\", \"to_currency\": \"GBP\"}</s>"
+    },
+    {
+      "task_id": "tools_official-06",
+      "domain": "tools_official",
+      "gen_len": 82,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "convert_currency",
+        "pred_args": {
+          "amount": 45.5,
+          "from_currency": "CAD",
+          "to_currency": "USD"
+        },
+        "exp_name": "convert_currency",
+        "exp_args": {
+          "amount": 45.5,
+          "from_currency": "CAD",
+          "to_currency": "USD"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user request convert 45.5 CAD to USD. Should use convert_currency tool. Should call with amount 45.5 from_currency CAD to_currency USD. Then respond with result. I have no actual tool output yet. I'll call.[/THINK][TOOL_CALLS]convert_currency[ARGS]{\"amount\": 45.5, \"from_currency\": \"CAD\", \"to_currency\": \"USD\"}</s>"
+    },
+    {
+      "task_id": "tools_official-07",
+      "domain": "tools_official",
+      "gen_len": 49,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "convert_currency",
+        "pred_args": {
+          "amount": 80000,
+          "from_currency": "JPY",
+          "to_currency": "EUR"
+        },
+        "exp_name": "convert_currency",
+        "exp_args": {
+          "amount": 80000,
+          "from_currency": "JPY",
+          "to_currency": "EUR"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I should call convert_currency amount 80000 from JPY to EUR. Then respond with the result.[/THINK][TOOL_CALLS]convert_currency[ARGS]{\"amount\": 80000, \"from_currency\": \"JPY\", \"to_currency\": \"EUR\"}</s>"
+    },
+    {
+      "task_id": "tools_official-08",
+      "domain": "tools_official",
+      "gen_len": 73,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "book_flight",
+        "pred_args": {
+          "origin": "HND",
+          "destination": "SFO",
+          "date": "2027-03-15",
+          "passengers": 2
+        },
+        "exp_name": "book_flight",
+        "exp_args": {
+          "origin": "HND",
+          "destination": "SFO",
+          "date": "2027-03-15",
+          "passengers": 2
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call book_flight. Should have parameters origin HND destination SFO date 2027-03-15 passengers 2. Then respond with result.[/THINK][TOOL_CALLS]book_flight[ARGS]{\"origin\": \"HND\", \"destination\": \"SFO\", \"date\": \"2027-03-15\", \"passengers\": 2}</s>"
+    },
+    {
+      "task_id": "tools_official-09",
+      "domain": "tools_official",
+      "gen_len": 71,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "book_flight",
+        "pred_args": {
+          "origin": "NRT",
+          "destination": "LHR",
+          "date": "2027-05-01",
+          "passengers": 1
+        },
+        "exp_name": "book_flight",
+        "exp_args": {
+          "origin": "NRT",
+          "destination": "LHR",
+          "date": "2027-05-01",
+          "passengers": 1
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I should call book_flight. Should have parameters origin NRT destination LHR date 2027-05-01 passengers 1. Then respond based result.[/THINK][TOOL_CALLS]book_flight[ARGS]{\"origin\": \"NRT\", \"destination\": \"LHR\", \"date\": \"2027-05-01\", \"passengers\": 1}</s>"
+    },
+    {
+      "task_id": "tools_official-10",
+      "domain": "tools_official",
+      "gen_len": 73,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "book_flight",
+        "pred_args": {
+          "origin": "KIX",
+          "destination": "ICN",
+          "date": "2027-06-20",
+          "passengers": 4
+        },
+        "exp_name": "book_flight",
+        "exp_args": {
+          "origin": "KIX",
+          "destination": "ICN",
+          "date": "2027-06-20",
+          "passengers": 4
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I should call book_flight. Should have parameters origin KIX destination ICN date 2027-06-20 passengers 4. Then respond based result.[/THINK][TOOL_CALLS]book_flight[ARGS]{\"origin\": \"KIX\", \"destination\": \"ICN\", \"date\": \"2027-06-20\", \"passengers\": 4}</s>"
+    },
+    {
+      "task_id": "tools_official-11",
+      "domain": "tools_official",
+      "gen_len": 73,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "book_flight",
+        "pred_args": {
+          "origin": "JFK",
+          "destination": "CDG",
+          "date": "2027-09-10",
+          "passengers": 3
+        },
+        "exp_name": "book_flight",
+        "exp_args": {
+          "origin": "JFK",
+          "destination": "CDG",
+          "date": "2027-09-10",
+          "passengers": 3
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to use the book_flight tool. User explicitly requests booking. I should call. origin JFK destination CDG date 2027-09-10 passengers 3.[/THINK][TOOL_CALLS]book_flight[ARGS]{\"origin\": \"JFK\", \"destination\": \"CDG\", \"date\": \"2027-09-10\", \"passengers\": 3}</s>"
+    },
+    {
+      "task_id": "tools_official-12",
+      "domain": "tools_official",
+      "gen_len": 79,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "create_calendar_event",
+        "pred_args": {
+          "title": "Design Review",
+          "date": "2027-02-10",
+          "start_time": "14:00",
+          "duration_minutes": 45
+        },
+        "exp_name": "create_calendar_event",
+        "exp_args": {
+          "title": "Design Review",
+          "date": "2027-02-10",
+          "start_time": "14:00",
+          "duration_minutes": 45
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call create_calendar_event with title Design Review date 2027-02-10 start_time 14:00 duration_minutes 45. Then respond concise confirmation.[/THINK][TOOL_CALLS]create_calendar_event[ARGS]{\"title\": \"Design Review\", \"date\": \"2027-02-10\", \"start_time\": \"14:00\", \"duration_minutes\": 45}</s>"
+    },
+    {
+      "task_id": "tools_official-13",
+      "domain": "tools_official",
+      "gen_len": 80,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "create_calendar_event",
+        "pred_args": {
+          "title": "Sprint Planning",
+          "date": "2027-04-03",
+          "start_time": "09:30",
+          "duration_minutes": 60
+        },
+        "exp_name": "create_calendar_event",
+        "exp_args": {
+          "title": "Sprint Planning",
+          "date": "2027-04-03",
+          "start_time": "09:30",
+          "duration_minutes": 60
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call create_calendar_event with title Sprint Planning date 2027-04-03 start_time 09:30 duration_minutes 60. Then respond concise confirmation.[/THINK][TOOL_CALLS]create_calendar_event[ARGS]{\"title\": \"Sprint Planning\", \"date\": \"2027-04-03\", \"start_time\": \"09:30\", \"duration_minutes\": 60}</s>"
+    },
+    {
+      "task_id": "tools_official-14",
+      "domain": "tools_official",
+      "gen_len": 77,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "create_calendar_event",
+        "pred_args": {
+          "title": "GPU Sync",
+          "date": "2027-07-18",
+          "start_time": "16:15",
+          "duration_minutes": 30
+        },
+        "exp_name": "create_calendar_event",
+        "exp_args": {
+          "title": "GPU Sync",
+          "date": "2027-07-18",
+          "start_time": "16:15",
+          "duration_minutes": 30
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call create_calendar_event. Title GPU Sync date 2027-07-18 start_time 16:15 duration 30. Then respond concise.[/THINK][TOOL_CALLS]create_calendar_event[ARGS]{\"title\": \"GPU Sync\", \"date\": \"2027-07-18\", \"start_time\": \"16:15\", \"duration_minutes\": 30}</s>"
+    },
+    {
+      "task_id": "tools_official-15",
+      "domain": "tools_official",
+      "gen_len": 79,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "create_calendar_event",
+        "pred_args": {
+          "title": "Release Signoff",
+          "date": "2027-11-22",
+          "start_time": "11:00",
+          "duration_minutes": 90
+        },
+        "exp_name": "create_calendar_event",
+        "exp_args": {
+          "title": "Release Signoff",
+          "date": "2027-11-22",
+          "start_time": "11:00",
+          "duration_minutes": 90
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call create_calendar_event. Title Release Signoff date 2027-11-22 start_time 11:00 duration 90. Then respond concise.[/THINK][TOOL_CALLS]create_calendar_event[ARGS]{\"title\": \"Release Signoff\", \"date\": \"2027-11-22\", \"start_time\": \"11:00\", \"duration_minutes\": 90}</s>"
+    },
+    {
+      "task_id": "tools_official-16",
+      "domain": "tools_official",
+      "gen_len": 33,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "query_inventory",
+        "pred_args": {
+          "sku": "GPU-3090-X",
+          "warehouse": "TOKYO-1"
+        },
+        "exp_name": "query_inventory",
+        "exp_args": {
+          "sku": "GPU-3090-X",
+          "warehouse": "TOKYO-1"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I should call the tool.[/THINK][TOOL_CALLS]query_inventory[ARGS]{\"sku\": \"GPU-3090-X\", \"warehouse\": \"TOKYO-1\"}</s>"
+    },
+    {
+      "task_id": "tools_official-17",
+      "domain": "tools_official",
+      "gen_len": 36,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "query_inventory",
+        "pred_args": {
+          "sku": "SSD-4TB-NVME",
+          "warehouse": "OSAKA-2"
+        },
+        "exp_name": "query_inventory",
+        "exp_args": {
+          "sku": "SSD-4TB-NVME",
+          "warehouse": "OSAKA-2"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call the tool.[/THINK][TOOL_CALLS]query_inventory[ARGS]{\"sku\": \"SSD-4TB-NVME\", \"warehouse\": \"OSAKA-2\"}</s>"
+    },
+    {
+      "task_id": "tools_official-18",
+      "domain": "tools_official",
+      "gen_len": 34,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "query_inventory",
+        "pred_args": {
+          "sku": "PSU-1600W",
+          "warehouse": "SJC-3"
+        },
+        "exp_name": "query_inventory",
+        "exp_args": {
+          "sku": "PSU-1600W",
+          "warehouse": "SJC-3"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call the tool.[/THINK][TOOL_CALLS]query_inventory[ARGS]{\"sku\": \"PSU-1600W\", \"warehouse\": \"SJC-3\"}</s>"
+    },
+    {
+      "task_id": "tools_official-19",
+      "domain": "tools_official",
+      "gen_len": 45,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "query_inventory",
+        "pred_args": {
+          "sku": "NIC-400G",
+          "warehouse": "FRA-1"
+        },
+        "exp_name": "query_inventory",
+        "exp_args": {
+          "sku": "NIC-400G",
+          "warehouse": "FRA-1"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I should call query_inventory sku NIC-400G warehouse FRA-1. Then respond with the result.[/THINK][TOOL_CALLS]query_inventory[ARGS]{\"sku\": \"NIC-400G\", \"warehouse\": \"FRA-1\"}</s>"
+    },
+    {
+      "task_id": "tools_official-20",
+      "domain": "tools_official",
+      "gen_len": 56,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "send_alert",
+        "pred_args": {
+          "channel": "ops-gpu",
+          "message": "Node 4 thermal throttle",
+          "severity": "critical"
+        },
+        "exp_name": "send_alert",
+        "exp_args": {
+          "channel": "ops-gpu",
+          "severity": "critical",
+          "message": "Node 4 thermal throttle"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call send_alert with channel ops-gpu severity critical message Node 4 thermal throttle. Then respond concise.[/THINK][TOOL_CALLS]send_alert[ARGS]{\"channel\": \"ops-gpu\", \"message\": \"Node 4 thermal throttle\", \"severity\": \"critical\"}</s>"
+    },
+    {
+      "task_id": "tools_official-21",
+      "domain": "tools_official",
+      "gen_len": 50,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "send_alert",
+        "pred_args": {
+          "channel": "billing",
+          "message": "Webhook latency spike",
+          "severity": "high"
+        },
+        "exp_name": "send_alert",
+        "exp_args": {
+          "channel": "billing",
+          "severity": "high",
+          "message": "Webhook latency spike"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call send_alert with channel billing severity high message Webhook latency spike. Then respond concise.[/THINK][TOOL_CALLS]send_alert[ARGS]{\"channel\": \"billing\", \"message\": \"Webhook latency spike\", \"severity\": \"high\"}</s>"
+    },
+    {
+      "task_id": "tools_official-22",
+      "domain": "tools_official",
+      "gen_len": 54,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "send_alert",
+        "pred_args": {
+          "channel": "ml-train",
+          "message": "Checkpoint sync delayed",
+          "severity": "medium"
+        },
+        "exp_name": "send_alert",
+        "exp_args": {
+          "channel": "ml-train",
+          "severity": "medium",
+          "message": "Checkpoint sync delayed"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call send_alert with channel ml-train severity medium message Checkpoint sync delayed. Then respond concise.[/THINK][TOOL_CALLS]send_alert[ARGS]{\"channel\": \"ml-train\", \"message\": \"Checkpoint sync delayed\", \"severity\": \"medium\"}</s>"
+    },
+    {
+      "task_id": "tools_official-23",
+      "domain": "tools_official",
+      "gen_len": 52,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "send_alert",
+        "pred_args": {
+          "channel": "infra-logs",
+          "message": "Disk cleanup finished",
+          "severity": "low"
+        },
+        "exp_name": "send_alert",
+        "exp_args": {
+          "channel": "infra-logs",
+          "severity": "low",
+          "message": "Disk cleanup finished"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call send_alert with channel infra-logs severity low message Disk cleanup finished. Then respond concise.[/THINK][TOOL_CALLS]send_alert[ARGS]{\"channel\": \"infra-logs\", \"message\": \"Disk cleanup finished\", \"severity\": \"low\"}</s>"
+    },
+    {
+      "task_id": "tools_official-24",
+      "domain": "tools_official",
+      "gen_len": 52,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "calculate_shipping",
+        "pred_args": {
+          "weight_kg": 3.5,
+          "country": "JP",
+          "express": true
+        },
+        "exp_name": "calculate_shipping",
+        "exp_args": {
+          "weight_kg": 3.5,
+          "country": "JP",
+          "express": true
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call calculate_shipping weight 3.5 country JP express true. Then respond with the result.[/THINK][TOOL_CALLS]calculate_shipping[ARGS]{\"weight_kg\": 3.5, \"country\": \"JP\", \"express\": true}</s>"
+    },
+    {
+      "task_id": "tools_official-25",
+      "domain": "tools_official",
+      "gen_len": 48,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "calculate_shipping",
+        "pred_args": {
+          "weight_kg": 12,
+          "country": "DE",
+          "express": false
+        },
+        "exp_name": "calculate_shipping",
+        "exp_args": {
+          "weight_kg": 12,
+          "country": "DE",
+          "express": false
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call calculate_shipping weight 12 country DE express false. Then respond with the result.[/THINK][TOOL_CALLS]calculate_shipping[ARGS]{\"weight_kg\": 12, \"country\": \"DE\", \"express\": false}</s>"
+    },
+    {
+      "task_id": "tools_official-26",
+      "domain": "tools_official",
+      "gen_len": 76,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "calculate_shipping",
+        "pred_args": {
+          "weight_kg": 0.8,
+          "country": "US",
+          "express": true
+        },
+        "exp_name": "calculate_shipping",
+        "exp_args": {
+          "weight_kg": 0.8,
+          "country": "US",
+          "express": true
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I should respond to user asking express shipping cost 0.8 kg parcel to US. I'll use calculate_shipping tool with weight_kg 0.8 country US express true. Then respond with cost. I'll call.[/THINK][TOOL_CALLS]calculate_shipping[ARGS]{\"weight_kg\": 0.8, \"country\": \"US\", \"express\": true}</s>"
+    },
+    {
+      "task_id": "tools_official-27",
+      "domain": "tools_official",
+      "gen_len": 51,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "calculate_shipping",
+        "pred_args": {
+          "weight_kg": 5.2,
+          "country": "GB",
+          "express": false
+        },
+        "exp_name": "calculate_shipping",
+        "exp_args": {
+          "weight_kg": 5.2,
+          "country": "GB",
+          "express": false
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I should call calculate_shipping weight 5.2 country GB express false. Then respond with the result.[/THINK][TOOL_CALLS]calculate_shipping[ARGS]{\"weight_kg\": 5.2, \"country\": \"GB\", \"express\": false}</s>"
+    },
+    {
+      "task_id": "tools_official-28",
+      "domain": "tools_official",
+      "gen_len": 57,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "search_papers",
+        "pred_args": {
+          "query": "mixture of experts pruning",
+          "min_year": 2025,
+          "limit": 5
+        },
+        "exp_name": "search_papers",
+        "exp_args": {
+          "query": "mixture of experts pruning",
+          "min_year": 2025,
+          "limit": 5
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I should call search_papers query exact, min_year 2025, limit 5. Then respond with results.[/THINK][TOOL_CALLS]search_papers[ARGS]{\"query\": \"mixture of experts pruning\", \"min_year\": 2025, \"limit\": 5}</s>"
+    },
+    {
+      "task_id": "tools_official-29",
+      "domain": "tools_official",
+      "gen_len": 58,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "search_papers",
+        "pred_args": {
+          "query": "mxfp4 quantization",
+          "min_year": 2024,
+          "limit": 10
+        },
+        "exp_name": "search_papers",
+        "exp_args": {
+          "query": "mxfp4 quantization",
+          "min_year": 2024,
+          "limit": 10
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I should call search_papers query mxfp4 quantization min_year 2024 limit 10. Then respond with results.[/THINK][TOOL_CALLS]search_papers[ARGS]{\"query\": \"mxfp4 quantization\", \"min_year\": 2024, \"limit\": 10}</s>"
+    },
+    {
+      "task_id": "tools_official-30",
+      "domain": "tools_official",
+      "gen_len": 56,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "search_papers",
+        "pred_args": {
+          "query": "gated delta rule",
+          "min_year": 2025,
+          "limit": 8
+        },
+        "exp_name": "search_papers",
+        "exp_args": {
+          "query": "gated delta rule",
+          "min_year": 2025,
+          "limit": 8
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I should call search_papers query gated delta rule min_year 2025 limit 8. Then respond with results.[/THINK][TOOL_CALLS]search_papers[ARGS]{\"query\": \"gated delta rule\", \"min_year\": 2025, \"limit\": 8}</s>"
+    },
+    {
+      "task_id": "tools_official-31",
+      "domain": "tools_official",
+      "gen_len": 57,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "search_papers",
+        "pred_args": {
+          "query": "sparse attention long context",
+          "min_year": 2023,
+          "limit": 3
+        },
+        "exp_name": "search_papers",
+        "exp_args": {
+          "query": "sparse attention long context",
+          "min_year": 2023,
+          "limit": 3
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to call search_papers with query, min_year 2023, limit 3. Then respond with results.[/THINK][TOOL_CALLS]search_papers[ARGS]{\"query\": \"sparse attention long context\", \"min_year\": 2023, \"limit\": 3}</s>"
+    }
+  ]
+}

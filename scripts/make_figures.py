@@ -31,6 +31,8 @@ plt.rcParams.update({
 COLORS = {
     "iq2xs": "#374151",
     "r1_deep_dn": "#DC2626",
+    "r_mid_dn": "#9333EA",
+    "r_rand_3": "#D97706",
     "r2_eq_sh_dn": "#2563EB",
     "r2_eq_sh_up": "#0891B2",
     "r2_full_shallow": "#059669",
@@ -131,11 +133,13 @@ def fig2_lodo_coverage(out_dir: pathlib.Path, out_figs: pathlib.Path):
 def fig3_routing_wave(out_dir: pathlib.Path, out_figs: pathlib.Path):
     a128 = out_dir / "arxiv128"
     specs = [
-        ("iq2xs", "IQ2_XS (baseline)", "-"),
-        ("r1_deep_dn", "R1: L30/34/37 down (+1.09 GiB)", "--"),
-        ("r2_eq_sh_dn", "R2-eq-dn: L3/4/5 down (+1.23 GiB)", "-"),
-        ("r2_eq_sh_up", "R2-eq-up: L3/4/5 up (+1.23 GiB)", "-."),
-        ("r2_full_shallow", "R2-full: L3/4/5/7 both (+3.28 GiB)", "-"),
+        ("iq2xs", "IQ2_XS (base)", "-"),
+        ("r1_deep_dn", "R1: L30/34/37 dn (+1.09G)", "--"),
+        ("r_mid_dn", "R-mid: L17/18/19 dn (+1.23G)", ":"),
+        ("r_rand_3", "R-rand3: L8d/10d/18u (+1.23G)", "-."),
+        ("r2_eq_sh_dn", "R2-eq-dn: L3/4/5 dn (+1.23G)", "-"),
+        ("r2_eq_sh_up", "R2-eq-up: L3/4/5 up (+1.23G)", "-."),
+        ("r2_full_shallow", "R2-full: L3/4/5/7 both (+3.28G)", "-"),
     ]
     available = [(k, lbl, ls, a128 / f"a128_routing_decode_{k}.json") for k, lbl, ls in specs
                  if (a128 / f"a128_routing_decode_{k}.json").exists()]
@@ -152,16 +156,17 @@ def fig3_routing_wave(out_dir: pathlib.Path, out_figs: pathlib.Path):
                 color=COLORS[k], label=f"{lbl} (mean {d['mean_topk_overlap_recall10']*100:.2f}%)")
 
     # Shade surgical regions
-    ax.axvspan(2.5, 7.5, color="#DBEAFE", alpha=0.35, label="Shallow surgical region (L3–7)")
-    ax.axvspan(29.5, 37.5, color="#FEE2E2", alpha=0.28, label="Deep R1 region (L30/34/37)")
+    ax.axvspan(2.5, 7.5, color="#DBEAFE", alpha=0.35, label="Shallow surgical (L3–7)")
+    ax.axvspan(16.5, 19.5, color="#F3E8FF", alpha=0.45, label="Mid surgical (L17–19)")
+    ax.axvspan(29.5, 37.5, color="#FEE2E2", alpha=0.28, label="Deep R1 (L30/34/37)")
 
     ax.set_xlabel("GGUF MoE Block ID (blk.L)")
     ax.set_ylabel("Decode Top-10 Expert Overlap vs. MXFP4-ref (%)")
     ax.set_title("Per-Layer Decode Routing Drift & Causal Restoration Wave (N=128, 474,796 layer-pos)")
-    ax.set_ylim(75, 101)
+    ax.set_ylim(68.5, 101.0)
     ax.set_xticks(layers[::2] if layers else [])
     ax.grid(linestyle=":", alpha=0.5)
-    ax.legend(loc="lower left", fontsize=7.5, frameon=True, facecolor="white", framealpha=0.92, ncol=2)
+    ax.legend(loc="lower left", fontsize=6.9, frameon=True, facecolor="white", framealpha=0.94, ncol=2)
     for ext in ("pdf", "png"):
         fig.savefig(out_figs / f"fig3_routing_wave.{ext}", dpi=300)
     plt.close(fig)
@@ -172,10 +177,12 @@ def fig4_accuracy_and_trunc(out_dir: pathlib.Path, out_figs: pathlib.Path):
     arms = [
         ("mxfp4_ref", "MXFP4\nref"),
         ("iq2xs", "IQ2_XS\nbase"),
-        ("r1_deep_dn", "R1 deep\ndown\n(+1.09G)"),
-        ("r2_eq_sh_dn", "R2-eq\nsh-dn\n(+1.23G)"),
-        ("r2_eq_sh_up", "R2-eq\nsh-up\n(+1.23G)"),
-        ("r2_full_shallow", "R2-full\nL3-7\n(+3.28G)"),
+        ("r1_deep_dn", "R1\nL30-37d\n+1.09G"),
+        ("r_mid_dn", "R-mid\nL17-19d\n+1.23G"),
+        ("r_rand_3", "R-rand3\nseed42\n+1.23G"),
+        ("r2_eq_sh_dn", "R2-dn\nL3-5d\n+1.23G"),
+        ("r2_eq_sh_up", "R2-up\nL3-5u\n+1.23G"),
+        ("r2_full_shallow", "R2-full\nL3-7\n+3.28G"),
     ]
     avail = [(k, lbl, a128 / f"a128_{k}_score.json") for k, lbl in arms
              if (a128 / f"a128_{k}_score.json").exists()]
@@ -183,7 +190,7 @@ def fig4_accuracy_and_trunc(out_dir: pathlib.Path, out_figs: pathlib.Path):
         print("SKIP fig4 (fewer than 2 arms)")
         return
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.8, 3.9))
     x = np.arange(len(avail))
     tot_acc, code_acc, trunc_n, code_tok = [], [], [], []
     bar_colors = []
@@ -195,31 +202,32 @@ def fig4_accuracy_and_trunc(out_dir: pathlib.Path, out_figs: pathlib.Path):
         code_tok.append(j["per_domain"]["code"]["mean_gen_tokens"])
         bar_colors.append(COLORS[k])
 
-    w = 0.36
+    w = 0.37
     ax1.bar(x - w / 2, tot_acc, w, color=bar_colors, edgecolor="#111827", linewidth=0.5, label="Overall (N=128)")
     ax1.bar(x + w / 2, code_acc, w, color=bar_colors, alpha=0.55, hatch="///", edgecolor="#111827", linewidth=0.5, label="Code (n=32)")
     for i in range(len(avail)):
-        ax1.text(x[i] - w / 2, tot_acc[i] + 1.0, f"{tot_acc[i]:.1f}", ha="center", va="bottom", fontsize=6.5)
-        ax1.text(x[i] + w / 2, code_acc[i] + 1.0, f"{code_acc[i]:.1f}", ha="center", va="bottom", fontsize=6.5)
+        dy_c = 2.6 if abs(tot_acc[i] - code_acc[i]) < 3.0 else 0.9
+        ax1.text(x[i] - w / 2, tot_acc[i] + 0.9, f"{tot_acc[i]:.1f}", ha="center", va="bottom", fontsize=6.1)
+        ax1.text(x[i] + w / 2, code_acc[i] + dy_c, f"{code_acc[i]:.1f}", ha="center", va="bottom", fontsize=6.1)
     ax1.set_xticks(x)
-    ax1.set_xticklabels([l for _, l, _ in avail], fontsize=7.5)
+    ax1.set_xticklabels([l for _, l, _ in avail], fontsize=6.9)
     ax1.set_ylabel("Accuracy (%)")
     ax1.set_ylim(55, 114)
     ax1.set_title("Accuracy: Overall vs. Code Subset")
     ax1.grid(axis="y", linestyle=":", alpha=0.5)
     ax1.legend(loc="upper right", ncol=2, frameon=True, facecolor="white", fontsize=7.2)
 
-    ax2.bar(x, code_tok, 0.55, color=bar_colors, edgecolor="#111827", linewidth=0.5)
+    ax2.bar(x, code_tok, 0.56, color=bar_colors, edgecolor="#111827", linewidth=0.5)
     for i in range(len(avail)):
-        ax2.text(x[i], code_tok[i] + 10, f"{code_tok[i]:.0f}t\n(all tr={trunc_n[i]})", ha="center", va="bottom", fontsize=6.6)
+        ax2.text(x[i], code_tok[i] + 10, f"{code_tok[i]:.0f}t\n(tr={trunc_n[i]})", ha="center", va="bottom", fontsize=6.6)
     ax2.set_xticks(x)
-    ax2.set_xticklabels([l for _, l, _ in avail], fontsize=7.5)
+    ax2.set_xticklabels([l for _, l, _ in avail], fontsize=6.9)
     ax2.set_ylabel("Mean Code Generation Length (tokens)")
     ax2.set_ylim(0, max(code_tok) * 1.25)
     ax2.set_title("Code Overthinking & Total Truncations (max_gen=1024)")
     ax2.grid(axis="y", linestyle=":", alpha=0.5)
 
-    fig.suptitle("N=128 Truncation-Free Surgical Restoration Ablation", y=1.02, fontsize=10.5, fontweight="bold")
+    fig.suptitle("N=128 Fixed-Budget (max_gen=1024) Surgical Restoration Ablation", y=1.02, fontsize=10.5, fontweight="bold")
     for ext in ("pdf", "png"):
         fig.savefig(out_figs / f"fig4_accuracy_trunc.{ext}", dpi=300)
     plt.close(fig)
@@ -330,6 +338,52 @@ def fig6_cache_sweep(out_dir: pathlib.Path, out_figs: pathlib.Path):
     plt.close(fig)
 
 
+def fig7_reasoning_inflation(out_dir: pathlib.Path, out_figs: pathlib.Path):
+    mb_path = out_dir / "arxiv128" / "multi_budget_512_8192.json"
+    if not mb_path.exists():
+        print("SKIP fig7 (no multi_budget_512_8192.json yet)")
+        return
+    mb = load_json(mb_path)
+    budgets = [int(b) for b in mb["budgets"]]
+    x = np.arange(len(budgets))
+    arm_specs = [
+        ("mxfp4_ref", "MXFP4-ref", "-o"),
+        ("iq2xs", "IQ2_XS (base)", "-s"),
+        ("r2_eq_sh_up", "R2-eq-up (+1.23 GiB)", "-.^"),
+        ("r2_full_shallow", "R2-full (+3.28 GiB)", "--D"),
+    ]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.7))
+    for k, lbl, style in arm_specs:
+        if k not in mb["arms"]:
+            continue
+        c_acc = [mb["arms"][k][str(b)]["code_accuracy_pct"] for b in budgets]
+        c_tpc = [mb["arms"][k][str(b)]["code_tokens_per_correct"] for b in budgets]
+        ax1.plot(x, c_acc, style, color=COLORS[k], linewidth=1.8, markersize=5.5, label=lbl)
+        ax2.plot(x, c_tpc, style, color=COLORS[k], linewidth=1.8, markersize=5.5, label=lbl)
+
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([str(b) for b in budgets])
+    ax1.set_xlabel("Generation Token Budget (max_gen)")
+    ax1.set_ylabel("Code Accuracy (%, n=32 MBPP)")
+    ax1.set_ylim(45, 104)
+    ax1.set_title("Code Accuracy Recovery vs. Token Budget")
+    ax1.grid(linestyle=":", alpha=0.5)
+    ax1.legend(loc="lower right", frameon=True, facecolor="white", fontsize=7.5)
+
+    ax2.set_xticks(x)
+    ax2.set_xticklabels([str(b) for b in budgets])
+    ax2.set_xlabel("Generation Token Budget (max_gen)")
+    ax2.set_ylabel("Total Generated Tokens / Correct Answer")
+    ax2.set_title("Reasoning Inflation (Token Cost per Solved Task)")
+    ax2.grid(linestyle=":", alpha=0.5)
+    ax2.legend(loc="upper left", frameon=True, facecolor="white", fontsize=7.5)
+
+    fig.suptitle("Separating Capability Loss from Quantization-Induced Reasoning Inflation (512–8192 Tokens)", y=1.02, fontsize=10.3, fontweight="bold")
+    for ext in ("pdf", "png"):
+        fig.savefig(out_figs / f"fig7_reasoning_inflation.{ext}", dpi=300)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--outputs-dir", required=True)
@@ -344,6 +398,7 @@ def main():
     fig4_accuracy_and_trunc(out_dir, out_figs)
     fig5_rtx3090_placement(out_dir, out_figs)
     fig6_cache_sweep(out_dir, out_figs)
+    fig7_reasoning_inflation(out_dir, out_figs)
     print("DONE generating figures in", out_figs)
 
 

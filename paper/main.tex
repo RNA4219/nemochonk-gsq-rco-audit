@@ -22,11 +22,11 @@ A Causal Audit of NemoChonk-Nano-95B-A7B GSQ-RCO on Consumer Hardware}}
 \maketitle
 
 \begin{abstract}
-Mixed-precision 2-bit quantizations such as GSQ-RCO let 95B-class sparse MoE models (NemoChonk-Nano-95B-A7B-Preview, 512 routed experts/layer, top-10 active) run on one 24~GiB GPU via CPU/GPU offloading. We test whether a native MXFP4 routing map transfers to GSQ-RCO \texttt{IQ2\_XS} across three controlled stages: (1) a live GGUF header audit, (2) a same-backend (\texttt{llama.cpp b13522}), truncation-free ($N=128$, $\text{max\_gen}=1024$) causal precision-restoration study ($474{,}796$ Decode layer-positions, $17{,}085$ logits), and (3) exact-token-ID RTX~3090 placement benchmarks with verified residency.
-First, GSQ-RCO precision is strictly tensor-level, and raw positive correlations between bit-width and Decode Gini vanish or invert after controlling for layer depth (Freedman-Lane: \texttt{IQ2\_XXS} $r=+0.340\to-0.485$, $p=0.0090$).
-Second, the MXFP4 Decode map transfers cleanly to \texttt{IQ2\_XS} ($\rho=0.9952$, Top-10 overlap $0.8628$, $0.08$~pt loss at 16~GiB), whereas Prefill fails ($0.6155$) and Leave-One-Domain-Out Japanese coverage drops ($66.06\%$ vs.\ $81.28$--$86.87\%$).
-Third, \texttt{IQ2\_XS} degrades vs.\ \texttt{MXFP4-ref.gguf} ($123\to115/128$, $p=0.0215$) due to \texttt{code} truncations ($31\to22/32$, $p=0.00391$). Deep \texttt{down} restoration (\texttt{L30/34/37}, $+1.09$~GiB) cuts $|\Delta\log p|$ without moving routing; shallow restorations (\texttt{L3/4/5}, $+1.23$~GiB; \texttt{L3/4/5/7}, $+3.28$~GiB) restore unedited \texttt{blk.8} routing up to $+12.27$~pt, yet all arms remain at $117$--$119/128$ (n.s.\ vs.\ \texttt{IQ2\_XS}).
-Fourth, on RTX~3090, static tensor-level placement gives no speedup ($28.5$--$34.3$ vs.\ $33.9$~tok/s), while dynamic LRU caching (\texttt{--moe-cache-mib 15360}) hits $46.6$~tok/s ($+37.4\%$, $1.62\times$ wall-time).
+Mixed-precision 2-bit quantizations such as GSQ-RCO let 95B-class sparse MoE models (NemoChonk-Nano-95B-A7B-Preview, 512 experts/layer, top-10 active) run on one 24~GiB GPU via CPU/GPU offloading. We audit whether a native MXFP4 routing map transfers to GSQ-RCO \texttt{IQ2\_XS} across: (1) live GGUF headers, (2) a same-backend (\texttt{llama.cpp b13522}) causal restoration study ($N=128$, $\text{max\_gen}=512$--$8192$; $474{,}796$ Decode layer-positions, $17{,}085$ logits), and (3) exact-token RTX~3090 placement and invariance benchmarks.
+First, GSQ-RCO precision is strictly tensor-level; raw correlations between bit-width and Decode Gini flip after controlling for layer depth (Freedman-Lane: \texttt{IQ2\_XXS} $r=+0.340\to-0.485$, $p=0.0090$), whereas Prefill--Decode agreement stays positive ($r=+0.624$, $p=0.0004$).
+Second, at 16~GiB GPU budget, same-sample MXFP4 Decode routing trails the \texttt{IQ2\_XS} oracle by $0.08$~pt ($93.83\%$ vs.\ $93.91\%$; $\rho=0.9952$, $\text{Ov@10}=0.8628$), whereas the out-of-sample map trails by $7.37$~pt ($86.54\%$), Prefill drops ($0.6155$), and unseen Japanese coverage collapses ($66.06\%$).
+Third, at $\text{max\_gen}=1024$, \texttt{IQ2\_XS} drops vs.\ \texttt{MXFP4-ref} ($123\to115/128$, $p=0.0215$) via \texttt{code} truncations ($31\to22/32$, $p=0.00391$), and routing, $|\Delta\log p|$, and accuracy decouple across six surgical arms ($116$--$120/128$, n.s.); raising $\text{max\_gen}$ to $4096$--$8192$ recovers accuracy ($122$ vs.\ $124/128$, $p=0.688$) at $3.0$--$4.2\times$ \texttt{code} tokens/correct ($8.19\times$ hesitation markers).
+Fourth, on RTX~3090, dynamic LRU caching beats static tensor placement ($46.6$ vs.\ $33.9$~tok/s, $+37.4\%$), and while serving/kernel non-invariance causes $40.6$--$71.9\%$ trajectory divergence, accuracy flips are symmetric ($p\ge 0.50$).
 \end{abstract}
 
 \section{Introduction}
@@ -36,11 +36,14 @@ Running large sparse MoE language models locally on a single 24~GiB GPU requires
     \item \textbf{Sensitivity \& Placement:} Do high-frequency layers/experts coincide with the weights that receive higher bits or cause task failures under low-bit quantization, and does map-guided static placement beat contiguous offloading on consumer GPUs?
 \end{enumerate}
 
-We audit these questions on \textbf{NemoChonk-Nano-95B-A7B-Preview}~\cite{nemochonk} using two pinned public artifacts: the MXFP4 routing map (\texttt{RNA4219/nemochonk-nano-routing-map}, commit \texttt{e3e8a41})~\cite{routingmap} and the GSQ-RCO GGUF release (\texttt{Xylolabs/\allowbreak NemoChonk-Nano-95B-A7B-Preview-\allowbreak GSQ-RCO-GGUF}, revision \texttt{86213ed})~\cite{gsqrco}. Rather than conflating backend differences (PyTorch/Triton vs.\ \texttt{llama.cpp}~\cite{llamacpp}) with quantization error, or conflating layer depth with expert skewness, we enforce exact checkpoint/ID alignment, same-backend reference conversion (\texttt{MXFP4-ref.gguf}), exact official \texttt{mistral\_common} token IDs, and bit-exact surgical tensor restoration.
+We audit these questions on \textbf{NemoChonk-Nano-95B-A7B-Preview}~\cite{nemochonk} using two pinned public artifacts: the MXFP4 routing map (\texttt{RNA4219/nemochonk-nano-routing-map}, commit \texttt{e3e8a41}, profiling $544{,}736$ tokens and $152.5\text{M}$ expert selections across four domains)~\cite{routingmap} and the GSQ-RCO GGUF release (\texttt{Xylolabs/\allowbreak NemoChonk-Nano-95B-A7B-Preview-\allowbreak GSQ-RCO-GGUF}, revision \texttt{86213ed})~\cite{gsqrco}. Rather than conflating backend differences (PyTorch/Triton vs.\ \texttt{llama.cpp}~\cite{llamacpp}) with quantization error, or conflating layer depth with expert skewness, we enforce exact checkpoint/ID alignment, same-backend reference conversion (\texttt{MXFP4-ref.gguf}), exact official \texttt{mistral\_common} token IDs, and bit-exact surgical tensor restoration.
 
-\section{Correspondence Audit \& Granularity}
+\paragraph{Related Work.}
+Post-training quantization methods such as GPTQ~\cite{gptq} and AWQ~\cite{awq} preserve salient weights using activation or Hessian statistics, and mixed-precision GGUF schemes such as GSQ-RCO allocate heterogeneous GGML formats across layers/tensors under a global bit budget. Independently, consumer-GPU MoE inference systems exploit skewed expert activation~\cite{switch,mixtral} through expert offloading and LRU/prefetch caching~\cite{moeoffload}. Recent systems audits also show that batch-size-dependent reduction order~\cite{batchinv} and prefix KV caching under quantized kernels~\cite{cachediv} break greedy bitwise reproducibility without necessarily shifting aggregate benchmark accuracy. However, prior work rarely tests \emph{causally}---under a controlled cold-cache, single-backend setup---whether native-precision routing maps transfer across 2-bit mixed-precision quantization, whether bit allocations reflect routing skewness versus layer-depth confounding, or how weight-induced logit-margin compression differs from runtime non-invariance.
+
+\section{Architecture \& Correspondence Audit}
 \label{sec:audit}
-Before comparing routing counts or precision assignments, we verified the exact identity of both checkpoints:
+NemoChonk-Nano-95B-A7B-Preview is a 40-block hybrid Mamba/attention/latent-MoE architecture (plus 1 native Multi-Token Prediction, MTP, block). Blocks \texttt{0}--\texttt{1} use dense FFNs, and 28 blocks (\texttt{blk.\{3..37\}}, interleaved with non-MoE blocks at \texttt{2,6,11,16,21,26,31,35,38,39}) contain 512 routed experts (top-$k=10$ active) plus 1 shared expert. Unlike 3-matrix SwiGLU MoEs (84 expert tensors), each NemoChonk MoE layer uses a \textbf{2-matrix latent bottleneck} ($768 \leftrightarrow 4096$), yielding $28 \times 2 = 56$ routed expert tensors across the model, alongside 8 DeepSeek-style Sparse Attention (DSA) \texttt{indexer.proj} blocks. Before comparing routing counts or precision assignments, we audited both checkpoints:
 \begin{itemize}
     \item \textbf{Base checkpoint equivalence:} The routing map cites base revision \texttt{9cd610c3f4de}, whereas the GSQ-RCO card cites \texttt{734979ee6f2e}. Comparing file manifests confirms they differ \emph{solely} in \texttt{README.md}; all 4 safetensors shards, \texttt{consolidated.safetensors.index.json}, \texttt{params.json}, \texttt{tekken.json}, and \texttt{LICENSE.md} have identical byte sizes and SHA-256 OIDs.
     \item \textbf{Layer, expert, and axis mapping:} All 28 MoE sublayers (\texttt{[5,7,9,\dots,66]}) map monotonically onto GGUF blocks \texttt{blk.\{3..37\}} (the MTP layer is excluded). Expert IDs align in ascending order (\texttt{0..511}); \texttt{w1} maps to \texttt{ffn\_up\_exps} (\texttt{[768,4096,512,1]}) and \texttt{w2} maps to \texttt{ffn\_down\_exps} (\texttt{[4096,768,512,1]}).
@@ -77,7 +80,7 @@ Across the 28 MoE layers, raw Pearson correlations between GSQ-RCO layer-average
     \item \textbf{\texttt{decode\_gini} $|$ depth flips negative/null:} \texttt{IQ2\_XXS} drops from raw $r=+0.340$ ($p=0.067$) to partial $r=-0.485$ (95\% CI $[-0.672,-0.217]$, $p=0.0090$); \texttt{IQ2\_XS} flips from $+0.510$ ($p=0.0062$) to $-0.349$ ($p=0.0671$); \texttt{IQ2\_M} and \texttt{IQ3\_XXS} collapse to $-0.165$ and $-0.088$ (n.s.).
     \item \textbf{\texttt{prefill\_decode\_pearson\_r} $|$ depth stays strongly positive:} Layers where Prefill and Decode agree on expert identity consistently receive higher precision at aggressive compression (\texttt{IQ2\_XXS}: partial $r=+0.624$, CI $[0.408,0.811]$, $p=0.0004$; \texttt{IQ2\_XS}: $+0.522$, CI $[0.143,0.749]$, $p=0.0052$; \texttt{IQ2\_M}: $+0.447$, CI $[0.122,0.698]$, $p=0.0170$).
 \end{itemize}
-Thus, bit-width appears confounded with layer depth rather than tracking Decode Gini directly, whereas cross-phase routing stability tracks retained precision even within equal-depth bands.
+Thus, bit-width appears confounded with layer depth rather than tracking Decode Gini directly, whereas cross-phase routing stability tracks retained precision even within equal-depth bands---motivating a testable hypothesis (currently correlational) that layers with cross-phase-invariant active expert sets exhibit higher quantization sensitivity.
 
 \begin{figure*}[t]
 \centering
@@ -93,26 +96,37 @@ Thus, bit-width appears confounded with layer depth rather than tracking Decode 
 \label{fig:lodo}
 \end{figure}
 
-Figure~\ref{fig:lodo} evaluates Leave-One-Domain-Out (LODO) generalization under exact \texttt{IQ2\_XS} tensor byte sizes (GPU expert budget 10--20~GiB). At 16~GiB ($k=317$ experts/layer), a map built on the other three domains covers $81.28\%$ of \texttt{code}, $84.25\%$ of \texttt{en\_math}, and $86.87\%$ of \texttt{tools\_reasoning}, but collapses to \textbf{$66.06\%$} on Japanese (\texttt{ja})---only $+4.73$~pt above naive ID ordering ($61.33\%$). Routing maps used for static placement must therefore include target-language calibration data.
+Figure~\ref{fig:lodo} evaluates Leave-One-Domain-Out (LODO) generalization under exact \texttt{IQ2\_XS} tensor byte sizes (GPU expert budget 10--20~GiB). At 16~GiB ($k=317$ experts/layer), a map built on the other three domains covers $81.28\%$ of \texttt{code}, $84.25\%$ of \texttt{en\_math}, and $86.87\%$ of \texttt{tools\_reasoning}, but collapses to \textbf{$66.06\%$} on Japanese (\texttt{ja})---only $+4.73$~pt above naive ID ordering ($61.33\%$). Routing maps used for static placement must therefore include target-language calibration data (note that language and multiple-choice task format co-vary in \texttt{ja} Belebele; separating linguistic script from task structure remains future work).
 
 \section{Routing Drift \& Causal Restoration ($N=128$)}
 \label{sec:causal}
 \subsection{Experimental Controls}
-To avoid confounding quantization error with runtime differences, we converted the native safetensors checkpoint using \texttt{convert\_hf\_to\_gguf.py --mistral-format} into \texttt{MXFP4-ref.gguf} (56~GiB) and ran all arms through the identical \texttt{llama.cpp b13522} (\texttt{66ec941}) CUDA 13.0 \texttt{sm\_121a} backend on DGX Spark (GB10) using a zero-patch \texttt{cb\_eval} probe tapping \texttt{ffn\_moe\_topk-<il>}. Note that the same MXFP4 weights executed on PyTorch/Triton vs.\ \texttt{llama.cpp} match exactly on only $7/32$ greedy sequences, validating the necessity of same-backend control.
+To avoid confounding quantization error with runtime or batching non-invariance~\cite{batchinv,cachediv}, we converted the native safetensors checkpoint using \texttt{convert\_hf\_to\_gguf.py --mistral-format} into \texttt{MXFP4-ref.gguf} (56~GiB) and ran all arms under cold KV state, single-request concurrency, fixed microbatching (\texttt{ub=512}), and no speculative decoding through the identical \texttt{llama.cpp b13522} (\texttt{66ec941}) CUDA 13.0 \texttt{sm\_121a} FlashAttention backend on DGX Spark (GB10) using a zero-patch \texttt{cb\_eval} probe tapping \texttt{ffn\_moe\_topk-<il>}. On this controlled path, 1-token/step greedy decoding and 256-token batched teacher forcing match with $1.0000$ Top-10 routing overlap, $1.0000$ Top-1 agreement, and $0.0000$ $|\Delta\log p|$ across $124{,}768$ pilot layer-positions, whereas the same MXFP4 weights executed on PyTorch/Triton vs.\ \texttt{llama.cpp} match on only $7/32$ greedy sequences.
 
-We evaluate 128 fixed tasks (32 each: \texttt{ja} Belebele~\cite{belebele}, \texttt{code} MBPP~\cite{mbpp}, \texttt{en\_math} GSM8K~\cite{gsm8k}, \texttt{tools\_official} tool-calling) with official \texttt{mistral\_common} v15 token IDs and $\text{max\_gen}=1024$. Teacher-forced routing and output-logit comparisons capture $474{,}796$ Decode layer-positions and $17{,}085$ logit positions against \texttt{MXFP4-ref.gguf}. Our surgical tensor-restore script replaces selected \texttt{blk.\{L\}.ffn\_\{up,down\}\_exps.weight} tensors in \texttt{IQ2\_XS} with their exact \texttt{MXFP4-ref} bytes (verified bit-exact at $1{,}671{,}168$~B per tensor test check).
+We evaluate 128 fixed tasks (32 each: \texttt{ja} Belebele~\cite{belebele}, \texttt{code} MBPP~\cite{mbpp}, \texttt{en\_math} GSM8K~\cite{gsm8k}, \texttt{tools\_official} tool-calling) with official \texttt{mistral\_common} v15 token IDs and $\text{max\_gen}=1024$. After stripping \texttt{[THINK]$\dots$[/THINK]} spans, automatic graders check: exact option \texttt{A}--\texttt{D} on \texttt{ja}; isolated Python execution of all MBPP unit assertions (5~s timeout) on \texttt{code}; final numeric match on \texttt{en\_math}; and exact function name plus parsed JSON argument dictionary under Mistral v15 \texttt{[TOOL\_CALLS]$\dots$[ARGS]} syntax on \texttt{tools\_official}. Outputs hitting $\text{max\_gen}$ without EOS (\texttt{id=2}) are flagged as truncated.
+
+Teacher-forced comparisons feed canonical \texttt{MXFP4-ref} token trajectories ($\le 256$ Decode tokens/task), capturing $474{,}796$ Decode layer-positions and $17{,}085$ logit positions. At each position we measure Top-10 expert recall $\text{Ov@10} = |E_{10}^{\text{ref}} \cap E_{10}^{\text{cand}}|/10$ and output-logit drift $|\Delta\log p| = |\log p_{\text{ref}}(y^*) - \log p_{\text{cand}}(y^*)|$ on the reference argmax token $y^*$.
+
+\paragraph{Surgical Intervention Design.}
+Our surgical restore script replaces selected \texttt{blk.\{L\}.ffn\_\{up,down\}\_exps.weight} tensors in \texttt{IQ2\_XS} with their exact \texttt{MXFP4-ref} bytes (verified bit-exact at $1{,}671{,}168$~B per test check) across six controlled arms:
+\begin{itemize}
+    \item \textbf{\texttt{R1: L30/34/37 dn} ($+1.09$~GiB, 3 tensors):} Restores \texttt{down\_exps} in the three deepest layers exhibiting the worst \texttt{IQ2\_XS} Top-10 routing overlap (\texttt{blk.34}: $78.78\%$, \texttt{blk.37}: $78.97\%$, \texttt{blk.30}: $79.56\%$).
+    \item \textbf{\texttt{R-mid-dn: L17/18/19 dn} \& \texttt{R-rand-3: L8d/10d/18u} ($+1.23$~GiB each, 3 tensors):} Exact equal-byte ($+1{,}260.0$~MiB) mid-network contiguous \texttt{down\_exps} control and seed-42 random 3-tensor \texttt{IQ2\_XXS} control (\texttt{blk.8.down}, \texttt{blk.10.down}, \texttt{blk.18.up}).
+    \item \textbf{\texttt{R2-eq-dn} \& \texttt{R2-eq-up: L3/4/5} ($+1.23$~GiB each, 3 tensors):} Exact equal-byte ($+1{,}260.0$~MiB) shallow controls restoring either \texttt{down\_exps} or \texttt{up\_exps} in the first three MoE layers (all \texttt{IQ2\_XXS} in \texttt{IQ2\_XS}), isolating depth and projection direction.
+    \item \textbf{\texttt{R2-full: L3/4/5/7 both} ($+3.28$~GiB, 8 tensors):} Restores both projections across the first four \texttt{IQ2\_XXS} MoE layers to test whether eliminating early hidden-state quantization noise cures downstream drift and task failures.
+\end{itemize}
 
 \subsection{Transferability: Decode Transfers, Prefill Does Not}
-Across $474{,}796$ Decode layer-positions at $N=128$, \texttt{IQ2\_XS} maintains high fidelity to \texttt{MXFP4-ref}: mean Top-10 overlap is \textbf{0.8628} (\texttt{code} $0.8453$, \texttt{en\_math} $0.8820$, \texttt{ja} $0.8755$, \texttt{tools\_official} $0.8331$), mean count Spearman is \textbf{0.9952}, and Top-1 logit agreement is \textbf{0.8921} (\texttt{ref\_top1\_in\_cand\_top5} $=0.9910$, mean $|\Delta\log p|=0.1939$). At 16~GiB GPU expert budget, reusing the published MXFP4 Decode map achieves $86.54\%$ coverage (naive $62.57\%$), and same-sample MXFP4 routing matches the \texttt{IQ2\_XS} oracle within \textbf{0.08~pt} ($93.83\%$ vs.\ $93.91\%$; range $0.04$--$0.13$~pt across 10--20~GiB). By contrast, our 32-task pilot Prefill measurement ($200{,}816$ layer-positions) drops to Top-10 overlap $0.6155$, and the Decode map performs no better than naive ID ordering on Prefill ($61.84\%$ vs.\ $61.94\%$ at 16~GiB).
+Across $474{,}796$ Decode layer-positions at $N=128$, \texttt{IQ2\_XS} maintains high fidelity to \texttt{MXFP4-ref}: mean Top-10 overlap is \textbf{0.8628} (\texttt{code} $0.8453$, \texttt{en\_math} $0.8820$, \texttt{ja} $0.8755$, \texttt{tools\_official} $0.8331$), mean count Spearman is \textbf{0.9952}, and Top-1 logit agreement is \textbf{0.8921} (\texttt{ref\_top1\_in\_cand\_top5} $=0.9910$, mean $|\Delta\log p|=0.1939$). At 16~GiB GPU expert budget, same-sample MXFP4 routing matches the \texttt{IQ2\_XS} oracle within \textbf{0.08~pt} ($93.83\%$ vs.\ $93.91\%$; range $0.04$--$0.13$~pt across 10--20~GiB), isolating pure quantization drift. By comparison, the published out-of-sample MXFP4 map achieves $86.54\%$ (naive $62.57\%$)---a \textbf{7.37~pt} gap below oracle, of which $7.29$~pt stems from calibration-corpus shift rather than 2-bit quantization. By contrast, our 32-task pilot Prefill measurement ($200{,}816$ layer-positions) drops to Top-10 overlap $0.6155$, and the Decode map performs no better than naive ID ordering on Prefill ($61.84\%$ vs.\ $61.94\%$ at 16~GiB).
 
-\subsection{Failure Mode: Reasoning Truncation on Code}
-Table~\ref{tab:a128} and Figure~\ref{fig:acc} summarize the $N=128$ truncation-free evaluation. \texttt{IQ2\_XS} drops significantly below \texttt{MXFP4-ref} ($123/128 \to 115/128$, $-6.25$~pt, 95\% CI $[-10.94,-1.56]$, exact McNemar~\cite{mcnemar} $p=0.0215$). Remarkably, \textbf{all 9 net regressions occur on \texttt{code}} ($31/32 \to 22/32$, $p=0.00391$), and $8/9$ are non-truncated \texttt{MXFP4-ref} solutions (363--752 tokens) that turn into 1024-token reasoning truncations on \texttt{IQ2\_XS}. Across all 128 tasks, $11/13$ total \texttt{IQ2\_XS} errors are truncations (\texttt{code}: $9/10$, \texttt{ja}: $2/2$), leaving only 2 non-truncating factual errors.
+\subsection{Failure Mode: Fixed-Budget Code Truncation}
+Table~\ref{tab:a128} and Figure~\ref{fig:acc} summarize the $N=128$ fixed-budget ($\text{max\_gen}=1024$) evaluation. \texttt{IQ2\_XS} drops significantly below \texttt{MXFP4-ref} ($123/128 \to 115/128$, $-6.25$~pt, 95\% CI $[-10.94,-1.56]$, exact McNemar~\cite{mcnemar} $p=0.0215$). Remarkably, \textbf{all 9 net regressions occur on \texttt{code}} ($31/32 \to 22/32$, $p=0.00391$, mean generation length $+65.2\%$ from $291.8 \to 482.1$~tokens), and $8/9$ are non-truncated \texttt{MXFP4-ref} solutions (363--752 tokens) that turn into 1024-token reasoning truncations on \texttt{IQ2\_XS}. Across all 128 tasks, $11/13$ total \texttt{IQ2\_XS} errors are truncations (\texttt{code}: $9/10$, \texttt{ja}: $2/2$), leaving only 2 non-truncating factual errors.
 
 \begin{table*}[t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
-\caption{$N=128$ truncation-free (\texttt{max\_gen=1024}) surgical precision-restoration ablation on DGX Spark (\texttt{llama.cpp b13522}, identical backend). All \texttt{R1}/\texttt{R2} arms are non-significant vs.\ \texttt{IQ2\_XS} (exact McNemar $p=0.22$--$0.69$).}
+\caption{$N=128$ fixed-budget (\texttt{max\_gen=1024}) surgical precision-restoration ablation on DGX Spark (\texttt{llama.cpp b13522}, identical backend). All six surgical arms are statistically non-significant vs.\ \texttt{IQ2\_XS} (exact two-sided McNemar $p \ge 0.0625$).}
 \label{tab:a128}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
@@ -122,9 +136,11 @@ Arm ($\Delta$ size) & Total (/128) & \texttt{code} (/32) & \texttt{en\_math} (/3
 \texttt{MXFP4-ref} (base) & 123 (96.1\%) & 31 (291.8t) & 31 (188.7t) & 29 (131.3t) & 32 (60.9t) & 1 & 1.0000 / 0.0000 \\
 \texttt{IQ2\_XS} (base) & 115 (89.8\%) & 22 (482.1t) & 31 (197.8t) & 30 (210.9t) & 32 (58.1t) & 12 & 0.8628 / 0.1939 \\
 \texttt{R1: L30/34/37 dn} ($+$1.09 GiB) & 117 (91.4\%) & 26 (463.3t) & 31 (209.4t) & 28 (235.8t) & 32 (58.5t) & 9 & 0.8631 / 0.1885 \\
+\texttt{R-rand-3: L8d/10d/18u} ($+$1.23 GiB) & 116 (90.6\%) & 24 (474.1t) & 30 (215.4t) & 30 (186.8t) & 32 (55.4t) & 10 & 0.8697 / \textbf{0.1755} \\
+\texttt{R-mid-dn: L17/18/19 dn} ($+$1.23 GiB) & 120 (93.8\%) & 27 (449.4t) & 31 (204.7t) & 30 (189.5t) & 32 (60.9t) & 8 & 0.8682 / 0.1759 \\
 \texttt{R2-eq-dn: L3/4/5 dn} ($+$1.23 GiB) & 118 (92.2\%) & 27 (438.0t) & 31 (211.9t) & 28 (213.6t) & 32 (57.1t) & 8 & 0.8693 / 0.1898 \\
 \texttt{R2-eq-up: L3/4/5 up} ($+$1.23 GiB) & 119 (93.0\%) & 27 (438.9t) & 31 (199.8t) & 29 (181.5t) & 32 (58.3t) & 7 & 0.8666 / 0.1939 \\
-\texttt{R2-full: L3/4/5/7 both} ($+$3.28 GiB) & 117 (91.4\%) & 25 (450.9t) & 31 (194.8t) & 29 (196.1t) & 32 (55.8t) & 9 & 0.8807 / 0.1888 \\
+\texttt{R2-full: L3/4/5/7 both} ($+$3.28 GiB) & 117 (91.4\%) & 25 (450.9t) & 31 (194.8t) & 29 (196.1t) & 32 (55.8t) & 9 & \textbf{0.8807} / 0.1888 \\
 \bottomrule
 \end{tabular}%
 }
@@ -133,28 +149,74 @@ Arm ($\Delta$ size) & Total (/128) & \texttt{code} (/32) & \texttt{en\_math} (/3
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.84\textwidth]{figs/fig3_routing_wave.pdf}
-\caption{Per-layer Decode Top-10 expert overlap against \texttt{MXFP4-ref} across $474{,}796$ layer-positions ($N=128$). All arms start identically at \texttt{blk.3} ($98.61\%$). Deep \texttt{R1} leaves upstream routing flat ($+0.03$~pt mean), whereas shallow restorations produce a monotonic downstream wave through unedited \texttt{blk.8} (\texttt{R2-eq-up}: $+1.64$~pt; \texttt{R2-eq-dn}: $+2.58$~pt; \texttt{R2-full}: $+12.27$~pt).}
+\caption{Per-layer Decode Top-10 expert overlap against \texttt{MXFP4-ref} across $474{,}796$ layer-positions ($N=128$, all 7 non-reference arms). All arms start identically at \texttt{blk.3} ($98.61\%$). Deep \texttt{R1} leaves upstream routing flat, mid-layer \texttt{R-mid-dn} lifts \texttt{blk.17+} locally ($+1.95$~pt at \texttt{blk.20}), and shallow restorations launch a downstream recovery wave through unedited \texttt{blk.8} (\texttt{R2-eq-up}: $+1.64$~pt; \texttt{R2-eq-dn}: $+2.58$~pt; \texttt{R2-full}: $+12.27$~pt).}
 \label{fig:wave}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.78\textwidth]{figs/fig4_accuracy_trunc.pdf}
-\caption{$N=128$ accuracy (overall vs.\ \texttt{code}) and code mean generation length with total truncation counts ($\text{max\_gen}=1024$). Even full shallow restoration (\texttt{R2-full}, $+3.28$~GiB) leaves \texttt{code} overthinking largely unresolved ($450.9$~tokens, $9$ truncations vs.\ $291.8$~tokens, $1$ truncation on \texttt{MXFP4-ref}).}
+\caption{$N=128$ fixed-budget ($\text{max\_gen}=1024$) accuracy (overall vs.\ \texttt{code}) and code mean generation length across all 8 arms. None of the 6 surgical arms cures \texttt{code} reasoning inflation ($438.0$--$474.1$~tokens vs.\ $291.8$~tokens on \texttt{MXFP4-ref}).}
 \label{fig:acc}
 \end{figure*}
 
-\subsection{Double Dissociation \& Why Pilot Stories Fail at Scale}
-Comparing all four surgical arms at $N=128$ reveals a sharp mechanistic double dissociation alongside an important cautionary lesson about small-$N$ pilots:
+\subsection{Three-Way Decoupling: Routing, Logits, \& Task Accuracy}
+Comparing all six surgical arms at $N=128$ demonstrates a double dissociation among routing fidelity, teacher-forced output-logit fidelity, and fixed-budget task accuracy:
 \begin{enumerate}
-    \item \textbf{Routing drift is causally upstream (\texttt{down} $>$ \texttt{up} $\gg$ deep):} At unedited \texttt{blk.8} (base $86.11\%$), \texttt{R1} (\texttt{L30/34/37 dn}, $+1.09$~GiB) yields $+0.00$~pt ($+0.03$~pt mean), \texttt{R2-eq-up} (\texttt{L3/4/5 up}, $+1.23$~GiB) yields $+1.64$~pt ($+0.38$~pt mean), \texttt{R2-eq-dn} (\texttt{L3/4/5 dn}, $+1.23$~GiB) yields $+2.58$~pt ($+0.65$~pt mean, $22\times$ larger than \texttt{R1}), and \texttt{R2-full} (\texttt{L3/4/5/7 both}, $+3.28$~GiB) yields \textbf{$+12.27$~pt} ($98.38\%$, $+1.79$~pt mean, $60\times$ larger than \texttt{R1}).
-    \item \textbf{Output logit error is decoupled from routing drift:} \texttt{R1} achieves the largest reduction in $|\Delta\log p|$ ($0.1939 \to 0.1885$, $-0.0054$; Top-1 $0.8921 \to 0.8929$) without shifting routing, whereas \texttt{R2-eq-up} shifts routing ($+0.0038$) with \emph{zero} reduction in $|\Delta\log p|$ ($0.1939 \to 0.1939$).
-    \item \textbf{Partial restoration does not cure \texttt{code} overthinking:} Whereas our 32-task pilot suggested \texttt{R2-full} might fully restore accuracy ($28/32 \to 31/32$), at $N=128$ \emph{none} of the surgical arms significantly beats \texttt{IQ2\_XS} (\texttt{R1}: $p=0.688$; \texttt{R2-eq-dn}: $p=0.508$; \texttt{R2-eq-up}: $p=0.219$; \texttt{R2-full}: $p=0.625$), nor does any arm beat \texttt{R1} head-to-head ($p=0.625$--$1.000$). Crucially, \texttt{R2-full} ($+3.28$~GiB, $60\times$ more routing recovery than \texttt{R1}) lands on the exact same accuracy ($117/128$, $9$ truncations; still significantly below \texttt{MXFP4-ref} at $p=0.0312$). Only \texttt{R2-eq-dn} ($p=0.0625$) and \texttt{R2-eq-up} ($p=0.1250$) edge out of significance vs.\ \texttt{MXFP4-ref}, reflecting slightly lower truncation counts ($7$--$8$ vs.\ $9$--$12$). Fixing upstream routing alone is therefore insufficient to eliminate 2-bit \texttt{code} overthinking, which remains distributed across the 20--24 unedited MoE layers.
+    \item \textbf{Matched-offset downstream routing closure decays with depth:} Because an autoregressive forward pass cannot propagate deep edits upstream within the same token step, we evaluate unedited MoE blocks at matched downstream offsets $\Delta k \in \{+1,+2,+3\}$ past each restored window under an identical $+1.23$~GiB 3-tensor \texttt{down\_exps} budget. Shallow \texttt{R2-eq-dn} (\texttt{L3/4/5} $\to$ \texttt{blk.7/8/9}) yields $+2.92, +2.58, +1.03$~pt (mean $+2.18$~pt, closing \textbf{22.4\%} of remaining routing drift); mid-layer \texttt{R-mid-dn} (\texttt{L17/18/19} $\to$ \texttt{blk.20/22/23}) attenuates to $+1.95, +1.64, +1.34$~pt (mean $+1.64$~pt, \textbf{10.6\%} drift closed) because 11 upstream quantized MoE blocks have already perturbed the residual stream; and deep \texttt{R1} closes only \textbf{1.0--1.2\%} ($+0.18$~pt at \texttt{blk.32}, $+0.17$~pt at \texttt{blk.36}). Full 8-tensor shallow restoration (\texttt{R2-full}, $+3.28$~GiB) closes \textbf{88.3\%} ($+12.27$~pt, $86.11\% \to 98.38\%$) at $\Delta k=+1$ (\texttt{blk.8}).
+    \item \textbf{Output-logit fidelity peaks in mid/dispersed layers:} Conversely, early restorations get re-corrupted across 20+ downstream 2-bit layers before reaching the LM head: \texttt{R-rand-3} ($+1.23$~GiB) and \texttt{R-mid-dn} ($+1.23$~GiB) achieve the lowest $|\Delta\log p|$ of all arms (\textbf{0.1755} and \textbf{0.1759} vs.\ $0.1939$ on \texttt{IQ2\_XS}; Top-1 agreement $0.8965$ and \textbf{0.8997}), outperforming both 8-tensor \texttt{R2-full} ($+3.28$~GiB, $0.1888$) and deep \texttt{R1} ($0.1885$), while \texttt{R2-eq-up} shifts routing ($+0.38$~pt) with zero $|\Delta\log p|$ reduction ($0.1939$).
+    \item \textbf{Neither routing nor logit recovery cures fixed-budget accuracy:} Despite achieving the lowest $|\Delta\log p|$ ($0.1755$) and highest 3-tensor model-wide $\text{Ov@10}$ ($0.8697$), \texttt{R-rand-3} scores $116/128$ (\texttt{code} $24/32$, $p=1.000$ vs.\ \texttt{IQ2\_XS}), and \texttt{R2-full} ($+3.28$~GiB) scores $117/128$ (\texttt{code} $25/32$, $p=0.625$). Even the best arm, \texttt{R-mid-dn} ($120/128$, $+3.91$~pt, $W/L=[5,0]$, $p=0.0625$), remains stuck at $27/32$ on \texttt{code} ($449.4$~tokens, $8$ total truncations). Optimizing compression or pruning solely for routing overlap or single-step logit error cannot guarantee multi-hundred-token reasoning completion.
+\end{enumerate}
+
+\subsection{Separating Capability Loss from Quantization-Induced Reasoning Inflation ($\text{max\_gen}=512$--$8192$)}
+\label{sec:inflation}
+Because $8/9$ net \texttt{IQ2\_XS} losses at $\text{max\_gen}=1024$ are newly truncated \texttt{code} traces, a fixed 1{,}024-token cutoff conflates \emph{erased task capability} with \emph{quantization-induced reasoning inflation}. To separate the two, we extended greedy generation to $\text{max\_gen}=4096$ (\texttt{n\_ctx=6144}) across all 32 \texttt{code} tasks, every task truncated in any arm, and 3 non-truncated parity controls (39 tasks; $39/39 = 100\%$ bit-exact prefix parity verified on the first 1{,}024 tokens for all four arms), followed by $\text{max\_gen}=8192$ (\texttt{n\_ctx=10240}) on all residual 4{,}096-truncated tasks, scoring exact prefix slices across $B \in \{512, 1024, 2048, 4096, 8192\}$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Multi-budget sweep ($N=128$, $B \in \{512\dots 8192\}$). Raising $\text{max\_gen}$ eliminates the statistical accuracy gap ($p \ge 0.25$ at $B \ge 2048$) while exposing a $2.99$--$4.17\times$ \texttt{code} token-per-correct tax.}
+\label{tab:multibudget}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Arm & Metric & 512 & 1024 & 2048 & 4096 / 8192 \\
+\midrule
+\multirow{2}{*}{\texttt{MXFP4-ref}} & All / Code & 118 / 26 & 123 / 31 & 123 / 31 & \textbf{124 / 32} \\
+ & Code tok/ok & 311.0 & 301.2 & 334.2 & \textbf{331.0 / 331.0} \\
+\midrule
+\multirow{3}{*}{\texttt{IQ2\_XS}} & All / Code & 113 / 21 & 115 / 22 & 121 / 28 & \textbf{122 / 28} \\
+ & McNemar $p_{\text{all}}$ & 0.180 & \textbf{0.0215} & 0.625 & \textbf{0.688 / 0.688} \\
+ & Code tok/ok & 506.3 & 701.2 & 770.2 & \textbf{989.6 / 1380.7} \\
+\midrule
+\multirow{2}{*}{\texttt{R2-eq-up}} & All / Code & 112 / 21 & 119 / 27 & 120 / 27 & 121/28 \,/\, 122/29 \\
+ & Code tok/ok & 501.6 & 520.2 & 709.8 & 1007.3 / 1485.3 \\
+\midrule
+\multirow{2}{*}{\texttt{R2-full}} & All / Code & 113 / 21 & 117 / 25 & 120 / 28 & 121/29 \,/\, 121/29 \\
+ & Code tok/ok & 482.7 & 577.1 & 671.2 & 865.2 / 1288.9 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figs/fig7_reasoning_inflation.pdf}
+\caption{Multi-budget \texttt{code} accuracy recovery ($n=32$ MBPP) and total generated tokens per solved \texttt{code} task across $\text{max\_gen} \in \{512, 1024, 2048, 4096, 8192\}$. At $B \ge 2048$, \texttt{IQ2\_XS} recovers $6/9$ truncated solutions ($p \ge 0.125$ vs.\ \texttt{MXFP4-ref}), but consumes $2.99\times$ ($B=4096$) to $4.17\times$ ($B=8192$) more tokens per correct answer.}
+\label{fig:inflation}
+\end{figure*}
+
+Table~\ref{tab:multibudget} and Figure~\ref{fig:inflation} reveal three findings:
+\begin{enumerate}
+    \item \textbf{Most apparent 2-bit capability loss is delayed termination:} Raising $\text{max\_gen}$ from $1024$ to $2048$--$4096$ lifts \texttt{IQ2\_XS} from $115/128$ ($89.84\%$, $p=0.0215$) to \textbf{$122/128$} ($95.31\%$ vs.\ $124/128 = 96.88\%$ on \texttt{MXFP4-ref}, exact McNemar \textbf{$p=0.6875$}, n.s.), rescuing $6/9$ lost \texttt{code} tasks ($22 \to 28/32$, finishing cleanly at $1{,}094$--$1{,}757$ tokens, plus \texttt{code-mbpp-83} at $6{,}854$ tokens vs.\ $2{,}279$ on \texttt{MXFP4-ref}). Both surgical arms similarly converge to $121$--$122/128$ ($29/32$ \texttt{code}, $p \ge 0.25$).
+    \item \textbf{Self-doubt hesitation markers jump $8.19\times$:} Decoding all 32 \texttt{code} \texttt{[THINK]$\dots$[/THINK]} spans shows why traces inflate: self-doubt/backtracking transitions (\texttt{wait}, \texttt{actually}, \texttt{hmm}, \texttt{let's check}, \texttt{double check}, \texttt{however}, \texttt{but}) surge from $31$ total occurrences on \texttt{MXFP4-ref} to \textbf{$254$ on \texttt{IQ2\_XS} ($8.19\times$)}. Two residual tasks (\texttt{code-mbpp-61}, \texttt{code-mbpp-84}; solved in $615$ and $593$ tokens on \texttt{MXFP4-ref}) emit $71$ and $81$ hesitation markers and fail to close \texttt{[/THINK]} even at $8{,}192$ tokens, isolating a small degenerate loop tail ($2/32$).
+    \item \textbf{Reasoning-inflation tax offsets 2-bit speedup:} Although 2-bit compression roughly doubles per-token memory-bandwidth throughput, \texttt{IQ2\_XS} increases overall generated tokens per solved task by \textbf{$2.14\times$} at $B=4096$ ($183.7 \to 393.3$~tok/correct; $2.81\times$ at $B=8192$) and \texttt{code} tokens per solved task by \textbf{$2.99\times$} ($331.0 \to 989.6$; \textbf{$4.17\times$} at $B=8192$, $1{,}380.7$~tok/correct). Consequently, on reasoning-heavy code synthesis, quantization-induced overthinking erases or reverses the wall-clock and energy-per-correct-answer gains of 2-bit compression.
 \end{enumerate}
 
 \section{RTX 3090 (24 GiB) Placement Benchmarks}
 \label{sec:step3}
-We benchmarked \texttt{IQ2\_XS} on a Windows RTX~3090 (24~GiB VRAM) via \texttt{llama.cpp b13522} (\texttt{/completion} with exact official \texttt{mistral\_common} v15 prompt token IDs, matching the DGX study). Actual GPU/CPU residency was verified from \texttt{CUDA0} and \texttt{CPU\_Mapped} buffer logs rather than assumed from CLI flags. Static expert-level pinning on \texttt{IQ2\_XS} remains \textbf{unmeasured} because \texttt{Strata v0.2.35}~\cite{strata} (\texttt{nc\_gguf.hpp}) omits \texttt{IQ2\_XXS(16)/IQ2\_XS(17)/IQ3\_XXS(18)}; we therefore compare static \emph{tensor-level} (\texttt{-ot}) placement against dynamic LRU expert caching (\texttt{-cmoe --moe-cache-mib}).
+We benchmarked \texttt{IQ2\_XS} on a Windows RTX~3090 (24~GiB VRAM) via \texttt{llama.cpp b13522} (\texttt{/completion} with exact official \texttt{mistral\_common} v15 prompt token IDs, matching the DGX study). Actual GPU/CPU residency was verified from \texttt{CUDA0} and \texttt{CPU\_Mapped} buffer logs rather than assumed from CLI flags. Static expert-level pinning on \texttt{IQ2\_XS} remains \textbf{unmeasured} because \texttt{Strata v0.2.35}~\cite{strata} (\texttt{nc\_gguf.hpp}) omits \texttt{IQ2\_XXS(16)/IQ2\_XS(17)/IQ3\_XXS(18)}. We therefore match all four static tensor-level (\texttt{-ot}) policies to the same \textbf{15.0~GiB GPU routed-expert budget} ($14.62$--$15.00$~GiB actual) as dynamic LRU caching (\texttt{-cmoe --moe-cache-mib 15360}): \texttt{shallow\_contiguous} (35 GPU / 21 CPU tensors), \texttt{control\_deep\_contiguous} (30G/26C), \texttt{map\_guided\_decode\_gini} (30G/26C; deep high-Gini tensors carry higher GSQ-RCO bit-widths and thus fewer tensors fit in 15~GiB), and knapsack-density \texttt{map\_guided\_gini\_per\_byte} (36G/20C).
 
 
 
@@ -205,23 +267,53 @@ Model / Cache & Peak VRAM & Peak RAM & TG (t/s) & Suite Eff. \\
 
 Table~\ref{tab:cache_sweep} and Figure~\ref{fig:sweep} expose both a practical Pareto win and a Windows deployment hazard. At $15$~GiB cache, \texttt{IQ2\_XXS} trims peak VRAM by $1.19$~GiB and host RAM by $3.88$~GiB while increasing fixed-length Decode throughput by $+10.5\%$ ($46.62 \to 51.51$~tok/s; auto-fit reaches $56.06$~tok/s suite effective, $101.5$~s total). Conversely, when desktop VRAM consumption rises ($2.1$--$3.5$~GiB), fixing \texttt{--moe-cache-mib 16384} on \texttt{IQ2\_XS} pushes peak VRAM to $24{,}215$~MiB ($23.65$~GiB) and spills $+1{,}057$~MiB ($+1.03$~GiB) into Windows WDDM shared system memory, dropping suite throughput by \textbf{$-29\%$} ($47.89 \to 33.98$~tok/s). Using \texttt{--moe-cache-fit} (or keeping $\ge 2$~GiB headroom) avoids this cliff. Note that \texttt{chonk-v1.2.0-cuda} Windows prebuilt exited silently with a 0-byte log on this host and is reported as unmeasured.
 
-\section{Limitations \& Verdict}
+\subsection{Logit-Margin Compression \& Runtime Non-Invariance vs.\ Accuracy}
+\label{sec:invariance}
+Why do 2-bit MoE trajectories bifurcate so readily under serving optimizations~\cite{batchinv,cachediv}, and could kernel non-invariance---rather than weight quantization---explain 2-bit accuracy loss? Auditing Top-1 minus Top-2 logit margins ($z_1 - z_2$) across all $17{,}085$ teacher-forced Decode positions reveals the mechanism. Quantizing \texttt{MXFP4-ref} to \texttt{IQ2\_XS} perturbs $z_1 - z_2$ by a median $|\Delta(z_1 - z_2)| = 0.904$~logits (mean $1.341$, p90 $3.100$) and compresses median margin by $-13.1\%$ overall ($6.22 \to 5.41$), with the sharpest collapse on \textbf{\texttt{code}} ($-21.7\%$, $5.47 \to 4.29$, unrecovered at $4.31$--$4.37$ across surgical arms; vs.\ $12.68 \to 11.69$ on structured \texttt{tools\_official}). When native margin falls below $0.10$ ($2.04\%$ of tokens), \texttt{IQ2\_XS} flips Top-1 argmax $56.9\%$ of the time (vs.\ $0.24\%$ when $z_1 - z_2 \ge 5.0$), and $1.00\%$ of \texttt{IQ2\_XS} tokens sit within $z_1 - z_2 < 0.05$---where tiny floating-point reduction differences across a 200--300 token trace almost surely trigger a greedy branch flip.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{RTX~3090 \texttt{IQ2\_XS} (\texttt{temp=0}) runtime non-invariance vs.\ task accuracy ($N=32$, reference: pure-CUDA \texttt{cold\_single\_ub512}, $28/32$). Trajectory divergence ($40.6$--$71.9\%$) produces symmetric accuracy flips (all McNemar $p \ge 0.50$).}
+\label{tab:invariance}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Runtime Condition & Exact & Div.\ \% & Med.\ $t_{\text{div}}$ & Acc.\ (/32) & $W/L$ ($p$) \\
+\midrule
+LRU size sweep (12--17.2G, $\times 5$) & 32/32 & 0.0\% & --- & 28 (87.5\%) & $+0/-0$ (1.00) \\
+Prefill split (\texttt{ub=512$\to$128}) & 19/32 & 40.6\% & 16 & 28 (87.5\%) & $+1/-1$ (1.00) \\
+4-way parallel (\texttt{-np 4}) & 13/32 & 59.4\% & 25 & 29 (90.6\%) & $+1/-0$ (1.00) \\
+Warm prefix KV cache & 9/32 & \textbf{71.9\%} & 25 & 29 (90.6\%) & $+3/-2$ (1.00) \\
+Mixed CPU/CUDA \texttt{-ot} ($\times 4$) & 10--14 & 56.3--68.8\% & 25--35 & 28--30 & sym.\ ($\ge$0.50) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:invariance} tests this directly on RTX~3090 (\texttt{IQ2\_XS}, \texttt{temp=0}). Changing dynamic LRU cache capacity alone keeps CUDA GEMM/attention reductions identical and yields \textbf{32/32 ($100\%$)} bit-exact trajectories across all five budgets. By contrast, splitting prefill chunks (\texttt{ub=128}: $15/16$ exact on short-prompt \texttt{code}/\texttt{en\_math} $\le 128$~tok vs.\ $4/16$ exact on multi-chunk \texttt{ja}/\texttt{tools} $>128$~tok), running 4 concurrent slots ($59.4\%$ divergence), warming prefix KV caches ($71.9\%$ divergence, matching~\cite{cachediv}), or mixing CPU SIMD and CUDA MMQ kernels via static \texttt{-ot} ($56.3$--$68.8\%$ divergence) all break bitwise determinism around median token $16$--$35$. Crucially, however, \textbf{reproducibility loss does not imply capability loss}: every runtime perturbation exhibits symmetric, zero-mean Win/Loss flips ($28$--$30/32$, all exact McNemar $p \ge 0.50$, \texttt{code} $5$--$6/8$, \texttt{tools} $8/8$), whereas controlled cold-cache \texttt{MXFP4-ref} $\to$ \texttt{IQ2\_XS} quantization causes directional \texttt{code} loss ($W/L=[0,9]$, $p=0.00391$). Thus, evaluation harnesses must lock cold-cache, single-slot, fixed-chunk execution for paired causal comparisons, while recognizing that 2-bit reasoning degradation stems from weight quantization itself.
+
+\section{Limitations \& Practical Guidelines}
 \label{sec:limits}
 \begin{itemize}
     \item \textbf{Scope of static verdict:} Because \texttt{Strata} lacks \texttt{IQ2\_XS} support, expert-level static pinning remains unmeasured; our negative placement result applies strictly to tensor-level \texttt{-ot} offloading in \texttt{llama.cpp}.
-    \item \textbf{Single-model depth \& missing random-layer control:} Experiments cover NemoChonk-Nano-95B-A7B-Preview; replication on a second 30--100B sparse MoE and a random-3-tensor surgical restore control are left for future work.
-    \item \textbf{Verdict matrix:}
-    (1) \emph{Decode routing map as a transfer artifact:} \textbf{Usable as-is} on \texttt{IQ2\_XS} ($0.08$~pt loss vs.\ oracle), \emph{provided} target languages like \texttt{ja} are included in calibration; \textbf{must be re-collected} for Prefill.
-    (2) \emph{Tensor-level static map placement on RTX~3090:} \textbf{No speedup}; use dynamic \texttt{--moe-cache-mib} LRU caching instead.
-    (3) \emph{GSQ-RCO sensitivity diagnosis:} Raw Decode Gini correlation is \textbf{confounded by layer depth}; causality requires same-backend surgical restoration controls.
+    \item \textbf{Single-architecture scope:} Experiments cover NemoChonk-Nano-95B-A7B-Preview (2-matrix latent MoE + Mamba/DSA hybrid); replication on a second 30--100B 3-matrix SwiGLU MoE and separating linguistic script from multiple-choice format on \texttt{ja} remain future work.
+    \item \textbf{Practitioner guidelines:}
+    (1) \emph{Decode routing map:} \textbf{Usable as-is} on \texttt{IQ2\_XS} ($0.08$~pt loss vs.\ oracle) \emph{only if} target languages such as \texttt{ja} are represented in calibration; \textbf{re-collect} for Prefill.
+    (2) \emph{24~GiB GPU offloading:} Skip static tensor-level \texttt{-ot} tuning; use dynamic \texttt{--moe-cache-fit} (or $\ge 2$~GiB WDDM headroom on Windows).
+    (3) \emph{Sensitivity diagnosis:} Control for layer depth and runtime backend before attributing bit-width or failure modes to routing skewness.
 \end{itemize}
 
+\section{Conclusion}
+Auditing NemoChonk-Nano-95B-A7B across native MXFP4 and 2-bit GSQ-RCO shows that native Decode routing maps transfer with near-zero same-sample oracle loss ($0.08$~pt vs.\ $7.37$~pt out-of-sample), yet neither static tensor-level map placement nor localized 3--8 tensor restoration unlocks 24~GiB performance or cures 2-bit \texttt{code} overthinking. While runtime serving/kernel non-invariance causes $40.6$--$71.9\%$ trajectory bifurcation without directional accuracy loss ($p \ge 0.50$), 2-bit weight quantization compresses \texttt{code} logit margins ($-21.7\%$) and multiplies self-doubt transitions ($8.19\times$): asymptotic capability largely survives at $\text{max\_gen}=4096$--$8192$ ($122$ vs.\ $124/128$, $p=0.688$), but at a $3.0$--$4.2\times$ \texttt{code} token-per-correct tax that must be co-optimized alongside dynamic LRU expert caching ($+37.4\%$ tok/s).
+
 \appendix
-\section{DGX Spark Native MTP \& KV-Tiering Throughput}
-On DGX Spark (GB10), we also measured \texttt{MXFP4-ref.gguf} paired with its native BF16 MTP head (\texttt{draft-mtp}, 4.8~GiB) both directly (\texttt{/completion}, $n_{\text{predict}}=128$, \texttt{ja/code/tools}) and behind \texttt{sakiyomi v0.4.1} (3 turns, 160~tok/turn, KV prefix reuse 201--494 tokens):
+\section{DGX Spark Native MTP \& Multi-Turn KV Reuse}
+On DGX Spark (GB10), we also measured \texttt{MXFP4-ref.gguf} paired with its native BF16 MTP speculative head (\texttt{draft-mtp}, 4.8~GiB) both directly (\texttt{/completion}, $n_{\text{predict}}=128$, \texttt{ja/code/tools}) and through a local HTTP KV-prefix-reuse and context-tiering proxy (\texttt{sakiyomi} v0.4.1; 3 turns, 160~tok/turn, reusing 201--494 KV prefix tokens):
 \begin{itemize}
     \item \textbf{Direct:} \texttt{plain} $21.74$~tok/s (\texttt{pp} $485.25$); \texttt{mtp\_n2} \textbf{32.60~tok/s} ($1.50\times$, \texttt{pp} $494.80$); \texttt{mtp\_n3} $30.38$~tok/s (\texttt{pp} $410.37$).
-    \item \textbf{With \texttt{sakiyomi v0.4.1}:} \texttt{plain} mean $21.92$~tok/s; \texttt{mtp\_n2} $34.11$~tok/s ($1.56\times$); \texttt{mtp\_n3} \textbf{35.96~tok/s} ($1.64\times$, search latency $0.024$--$0.053$~ms).
+    \item \textbf{Multi-turn KV-reuse proxy:} \texttt{plain} mean $21.92$~tok/s; \texttt{mtp\_n2} $34.11$~tok/s ($1.56\times$); \texttt{mtp\_n3} \textbf{35.96~tok/s} ($1.64\times$, index search $0.024$--$0.053$~ms).
 \end{itemize}
 Evaluating \texttt{TensorFold/\allowbreak NemoChonk-Nano-95B-A7B-\allowbreak DFlash2}~\cite{dflash2} (1.843~GB) is currently blocked in \texttt{llama.cpp b13522} because \texttt{src/models/\allowbreak nemochonk.cpp} emits 3-stream \texttt{l\_out} taps without \texttt{tap\_mode: "block\_readout"} support.
 
@@ -240,5 +332,12 @@ All audit CSVs, pinned checkpoint/GGUF SHA-256 manifests, routing-analysis scrip
 \bibitem{belebele} L.\ Bandarkar et al. The Belebele benchmark: a parallel reading comprehension dataset in 122 language variants. \emph{ACL}, 2024.
 \bibitem{mbpp} J.\ Austin et al. Program synthesis with large language models. \emph{arXiv:2108.07732}, 2021.
 \bibitem{gsm8k} K.\ Cobbe et al. Training verifiers to solve math word problems. \emph{arXiv:2110.14168}, 2021.
+\bibitem{gptq} E.\ Frantar, S.\ Ashkboos, T.\ Hoefler, and D.\ Alistarh. GPTQ: Accurate post-training quantization for generative pre-trained transformers. \emph{ICLR}, 2023.
+\bibitem{awq} J.\ Lin et al. AWQ: Activation-aware weight quantization for on-device LLM compression and acceleration. \emph{MLSys}, 2024.
+\bibitem{switch} W.\ Fedus, B.\ Zoph, and N.\ Shazeer. Switch Transformers: Scaling to trillion parameter models with simple and efficient sparsity. \emph{JMLR}, 23(120):1--39, 2022.
+\bibitem{mixtral} A.\ Q.\ Jiang et al. Mixtral of Experts. \emph{arXiv:2401.04088}, 2024.
+\bibitem{moeoffload} A.\ Eliseev and D.\ Mazur. Fast inference of Mixture-of-Experts language models with offloading. \emph{arXiv:2312.17238}, 2023.
+\bibitem{batchinv} H.\ He and Thinking Machines Lab. Defeating nondeterminism in LLM inference. Thinking Machines Lab Technical Blog, Sept.\ 2025.
+\bibitem{cachediv} A.\ Patodiya. Same request, different answer: Quantization amplifies cache-induced divergence in LLM serving. \emph{arXiv:2609.04748}, 2026.
 \end{thebibliography}
 \end{document}
