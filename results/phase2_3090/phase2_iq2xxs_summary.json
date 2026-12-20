@@ -1,0 +1,44 @@
+{
+  "iq2xxs_moe_cache_15360mib": {
+    "cache_arg": "15360",
+    "load_s": 8.11,
+    "cuda0_model_mib": 3121.63,
+    "cpu_mapped_sum_mib": 23760.0,
+    "moe_cache_lines": [
+      "0.06.096.772 I impl:      CUDA0 MoE cache size = 15359.44 MiB for 23232.00 MiB of host experts, 0% of the misses on the CPU"
+    ],
+    "peak_vram_mib": 20913,
+    "peak_ram_mb": 28889.6,
+    "fixed_mean_ttft_s": 2.021,
+    "fixed_mean_pp_tps": 144.31,
+    "fixed_mean_tg_tps": 51.51,
+    "suite_wall_s": 104.297,
+    "suite_gen_tokens": 5688,
+    "suite_eff_tps": 54.54
+  },
+  "iq2xxs_moe_cache_fit": {
+    "cache_arg": "fit",
+    "load_s": 11.61,
+    "cuda0_model_mib": 3121.63,
+    "cpu_mapped_sum_mib": 23760.0,
+    "moe_cache_lines": [
+      "0.03.875.275 I common_moe_cache_fit: MoE cache arguments, 23232 MiB of experts in the CPU:",
+      "0.03.875.283 I common_moe_cache_fit:   experts in the CPU     : all, as -cmoe (the model needs 26631 MiB, the devices have 23336 MiB free)",
+      "0.03.875.284 I common_moe_cache_fit:   --ubatch-size          : 512, kept as given",
+      "0.03.875.285 I common_moe_cache_fit:   --load-mode            : mmap, kept as given",
+      "0.03.875.285 I common_moe_cache_fit:   --moe-cache-cpu-share  : 0.00 (not measured on this machine)",
+      "0.03.875.286 I common_moe_cache_fit:   --threads              : 8, batch 12 (not changed)",
+      "0.03.875.286 I common_moe_cache_fit:   --moe-cache-mib        : 18252 (23336 free - 3121 model - 78 context - 787 compute - 1024 margin - 72, at most the 23760 MiB of host weights)",
+      "0.03.875.291 I common_moe_cache_fit: same as: -cmoe --moe-cache-mib 18252 --moe-cache-cpu-share 0.00 -lm mmap -t 8 -tb 12 -ub 512",
+      "0.09.755.942 I impl:      CUDA0 MoE cache size = 18250.50 MiB for 23232.00 MiB of host experts, 0% of the misses on the CPU"
+    ],
+    "peak_vram_mib": 23646,
+    "peak_ram_mb": 29092.4,
+    "fixed_mean_ttft_s": 2.0363,
+    "fixed_mean_pp_tps": 139.23,
+    "fixed_mean_tg_tps": 49.83,
+    "suite_wall_s": 101.469,
+    "suite_gen_tokens": 5688,
+    "suite_eff_tps": 56.06
+  }
+}

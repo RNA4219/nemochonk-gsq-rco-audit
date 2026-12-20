@@ -1,0 +1,53 @@
+{
+  "iq2xs_moe_cache_12288mib": {
+    "cache_arg": "12288",
+    "load_s": 213.25,
+    "cuda0_model_mib": 3964.28,
+    "cpu_mapped_sum_mib": 26952.0,
+    "moe_cache_lines": [
+      "3.30.944.045 I impl:      CUDA0 MoE cache size = 12284.95 MiB for 26424.00 MiB of host experts, 0% of the misses on the CPU"
+    ],
+    "peak_vram_mib": 19927,
+    "peak_ram_mb": 32866.5,
+    "fixed_mean_ttft_s": 2.4267,
+    "fixed_mean_pp_tps": 107.11,
+    "fixed_mean_tg_tps": 39.43,
+    "suite_wall_s": 157.532,
+    "suite_gen_tokens": 6020,
+    "suite_eff_tps": 38.21
+  },
+  "iq2xs_moe_cache_14336mib": {
+    "cache_arg": "14336",
+    "load_s": 9.09,
+    "cuda0_model_mib": 3964.28,
+    "cpu_mapped_sum_mib": 26952.0,
+    "moe_cache_lines": [
+      "0.06.952.091 I impl:      CUDA0 MoE cache size = 14330.79 MiB for 26424.00 MiB of host experts, 0% of the misses on the CPU"
+    ],
+    "peak_vram_mib": 22053,
+    "peak_ram_mb": 32866.1,
+    "fixed_mean_ttft_s": 2.6357,
+    "fixed_mean_pp_tps": 105.35,
+    "fixed_mean_tg_tps": 42.19,
+    "suite_wall_s": 148.047,
+    "suite_gen_tokens": 6020,
+    "suite_eff_tps": 40.66
+  },
+  "iq2xs_moe_cache_16384mib": {
+    "cache_arg": "16384",
+    "load_s": 9.59,
+    "cuda0_model_mib": 3964.28,
+    "cpu_mapped_sum_mib": 26952.0,
+    "moe_cache_lines": [
+      "0.07.511.450 I impl:      CUDA0 MoE cache size = 16378.17 MiB for 26424.00 MiB of host experts, 0% of the misses on the CPU"
+    ],
+    "peak_vram_mib": 24215,
+    "peak_ram_mb": 33922.7,
+    "fixed_mean_ttft_s": 2.6513,
+    "fixed_mean_pp_tps": 107.71,
+    "fixed_mean_tg_tps": 41.11,
+    "suite_wall_s": 177.156,
+    "suite_gen_tokens": 6020,
+    "suite_eff_tps": 33.98
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "baseline_shallow_contiguous": {
+    "load_s": 12.64,
+    "cuda0_model_mib": 19264.29,
+    "cpu_mapped_sum_mib": 11652.0,
+    "peak_vram_mib": 22557,
+    "peak_ram_mb": 33475.2,
+    "fixed_mean_ttft_s": 1.302,
+    "fixed_mean_pp_tps": 194.47,
+    "fixed_mean_tg_tps": 33.92,
+    "suite_wall_s": 203.562,
+    "suite_gen_tokens": 6124,
+    "suite_eff_tps": 30.08
+  },
+  "control_deep_contiguous": {
+    "load_s": 12.59,
+    "cuda0_model_mib": 19132.29,
+    "cpu_mapped_sum_mib": 11784.0,
+    "peak_vram_mib": 22183,
+    "peak_ram_mb": 33605.7,
+    "fixed_mean_ttft_s": 1.5157,
+    "fixed_mean_pp_tps": 173.65,
+    "fixed_mean_tg_tps": 29.82,
+    "suite_wall_s": 229.656,
+    "suite_gen_tokens": 5745,
+    "suite_eff_tps": 25.02
+  },
+  "map_guided_decode_gini": {
+    "load_s": 12.61,
+    "cuda0_model_mib": 18940.29,
+    "cpu_mapped_sum_mib": 11976.0,
+    "peak_vram_mib": 21991,
+    "peak_ram_mb": 33642.9,
+    "fixed_mean_ttft_s": 1.6717,
+    "fixed_mean_pp_tps": 159.15,
+    "fixed_mean_tg_tps": 28.54,
+    "suite_wall_s": 217.453,
+    "suite_gen_tokens": 5460,
+    "suite_eff_tps": 25.11
+  },
+  "map_guided_gini_per_byte": {
+    "load_s": 12.62,
+    "cuda0_model_mib": 19324.28,
+    "cpu_mapped_sum_mib": 11592.0,
+    "peak_vram_mib": 22652,
+    "peak_ram_mb": 33550.6,
+    "fixed_mean_ttft_s": 1.4637,
+    "fixed_mean_pp_tps": 175.4,
+    "fixed_mean_tg_tps": 34.34,
+    "suite_wall_s": 177.11,
+    "suite_gen_tokens": 5035,
+    "suite_eff_tps": 28.43
+  },
+  "llama_b13522_moe_cache_fit": {
+    "load_s": 11.56,
+    "cuda0_model_mib": 3964.28,
+    "cpu_mapped_sum_mib": 26952.0,
+    "peak_vram_mib": 23946,
+    "peak_ram_mb": 32867.0,
+    "fixed_mean_ttft_s": 2.146,
+    "fixed_mean_pp_tps": 124.51,
+    "fixed_mean_tg_tps": 48.0,
+    "suite_wall_s": 118.438,
+    "suite_gen_tokens": 6020,
+    "suite_eff_tps": 50.83
+  },
+  "chonk_v120_moe_cache_fit": {
+    "error": "chonk_v120_moe_cache_fit failed to become healthy; see <LOCAL_PATH>"
+  }
+}

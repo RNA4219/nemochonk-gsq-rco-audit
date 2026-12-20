@@ -1,0 +1,581 @@
+{
+  "sources": {
+    "routing_map_repo": "https://github.com/RNA4219/nemochonk-nano-routing-map",
+    "routing_map_commit": "e3e8a4174b497e78fb9d8cd0f3dac4ecbb280365",
+    "routing_map_base_model_revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+    "routing_map_runtime_revision": "mistral5-nemochonk-preview-16916ca8-py-triton",
+    "gsq_rco_repo": "https://huggingface.co/Xylolabs/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+    "gsq_rco_revision": "86213ed91d5ffa6d5f0968286fbf70b683d6a879",
+    "gsq_rco_base_model_revision_declared": "734979ee6f2e",
+    "base_checkpoint_diff_9cd610c3_vs_734979ee6f2e": "README.md only; all 4 safetensors shards, index.json, params.json, tekken.json, LICENSE.md have identical size & SHA256 OID",
+    "precision_granularity": "tensor-level ONLY (blk.{L}.ffn_up_exps.weight and blk.{L}.ffn_down_exps.weight); all 512 experts inside each tensor share one GGML quant type"
+  },
+  "header_audit_mismatches": 0,
+  "footprint_from_live_gguf_headers": {
+    "IQ2_XS": {
+      "total_tensor_bytes": 32418031660,
+      "total_tensor_gib": 30.191644709557295,
+      "dense_bytes": 4710459436,
+      "dense_gib": 4.386957209557295,
+      "routed_expert_bytes": 27707572224,
+      "routed_expert_gib": 25.8046875,
+      "exp_tensor_count_by_type": {
+        "IQ2_XXS": 28,
+        "IQ3_XXS": 15,
+        "IQ2_XS": 11,
+        "MXFP4": 2
+      },
+      "dense_tensor_count_by_type": {
+        "F32": 518,
+        "Q6_K": 35,
+        "Q5_K": 1,
+        "Q8_0": 358,
+        "F16": 72,
+        "IQ2_XXS": 8
+      },
+      "header_end_byte": 19261535
+    },
+    "IQ2_XXS": {
+      "total_tensor_bytes": 28187389996,
+      "total_tensor_gib": 26.251552622765303,
+      "dense_bytes": 3826872364,
+      "dense_gib": 3.5640526227653027,
+      "routed_expert_bytes": 24360517632,
+      "routed_expert_gib": 22.6875,
+      "exp_tensor_count_by_type": {
+        "IQ2_XXS": 46,
+        "IQ2_XS": 6,
+        "IQ3_XXS": 4
+      },
+      "dense_tensor_count_by_type": {
+        "F32": 518,
+        "Q5_K": 87,
+        "Q6_K": 184,
+        "F16": 72,
+        "Q8_0": 123,
+        "IQ2_XXS": 8
+      },
+      "header_end_byte": 19261535
+    }
+  },
+  "correlations_layer_routing_vs_gsq_rco_bpw": {
+    "IQ2_XXS": {
+      "up_bpw": {
+        "layer_depth": {
+          "spearman": 0.6439,
+          "pearson": 0.6318
+        },
+        "decode_gini": {
+          "spearman": 0.4604,
+          "pearson": 0.3401
+        },
+        "decode_entropy_bits": {
+          "spearman": -0.4604,
+          "pearson": -0.367
+        },
+        "decode_top64_share": {
+          "spearman": 0.5634,
+          "pearson": 0.4614
+        },
+        "prefill_gini": {
+          "spearman": 0.6278,
+          "pearson": 0.4673
+        },
+        "prefill_decode_r": {
+          "spearman": 0.6794,
+          "pearson": 0.6585
+        },
+        "is_full_attention": {
+          "spearman": -0.0461,
+          "pearson": -0.1893
+        }
+      },
+      "down_bpw": {
+        "layer_depth": {
+          "spearman": 0.0,
+          "pearson": 0.0
+        },
+        "decode_gini": {
+          "spearman": 0.0,
+          "pearson": 0.0
+        },
+        "decode_entropy_bits": {
+          "spearman": 0.0,
+          "pearson": 0.0
+        },
+        "decode_top64_share": {
+          "spearman": 0.0,
+          "pearson": 0.0
+        },
+        "prefill_gini": {
+          "spearman": 0.0,
+          "pearson": 0.0
+        },
+        "prefill_decode_r": {
+          "spearman": 0.0,
+          "pearson": 0.0
+        },
+        "is_full_attention": {
+          "spearman": 0.0,
+          "pearson": 0.0
+        }
+      },
+      "mean_bpw": {
+        "layer_depth": {
+          "spearman": 0.6439,
+          "pearson": 0.6318
+        },
+        "decode_gini": {
+          "spearman": 0.4604,
+          "pearson": 0.3401
+        },
+        "decode_entropy_bits": {
+          "spearman": -0.4604,
+          "pearson": -0.367
+        },
+        "decode_top64_share": {
+          "spearman": 0.5634,
+          "pearson": 0.4614
+        },
+        "prefill_gini": {
+          "spearman": 0.6278,
+          "pearson": 0.4673
+        },
+        "prefill_decode_r": {
+          "spearman": 0.6794,
+          "pearson": 0.6585
+        },
+        "is_full_attention": {
+          "spearman": -0.0461,
+          "pearson": -0.1893
+        }
+      }
+    },
+    "IQ2_XS": {
+      "up_bpw": {
+        "layer_depth": {
+          "spearman": 0.7449,
+          "pearson": 0.736
+        },
+        "decode_gini": {
+          "spearman": 0.552,
+          "pearson": 0.5124
+        },
+        "decode_entropy_bits": {
+          "spearman": -0.5655,
+          "pearson": -0.5209
+        },
+        "decode_top64_share": {
+          "spearman": 0.6378,
+          "pearson": 0.577
+        },
+        "prefill_gini": {
+          "spearman": 0.6852,
+          "pearson": 0.6357
+        },
+        "prefill_decode_r": {
+          "spearman": 0.4148,
+          "pearson": 0.5328
+        },
+        "is_full_attention": {
+          "spearman": -0.0537,
+          "pearson": -0.0864
+        }
+      },
+      "down_bpw": {
+        "layer_depth": {
+          "spearman": 0.5172,
+          "pearson": 0.5162
+        },
+        "decode_gini": {
+          "spearman": 0.3125,
+          "pearson": 0.3111
+        },
+        "decode_entropy_bits": {
+          "spearman": -0.334,
+          "pearson": -0.3435
+        },
+        "decode_top64_share": {
+          "spearman": 0.431,
+          "pearson": 0.4404
+        },
+        "prefill_gini": {
+          "spearman": 0.4095,
+          "pearson": 0.3842
+        },
+        "prefill_decode_r": {
+          "spearman": 0.5172,
+          "pearson": 0.5525
+        },
+        "is_full_attention": {
+          "spearman": -0.1376,
+          "pearson": -0.1376
+        }
+      },
+      "mean_bpw": {
+        "layer_depth": {
+          "spearman": 0.7528,
+          "pearson": 0.7435
+        },
+        "decode_gini": {
+          "spearman": 0.5453,
+          "pearson": 0.51
+        },
+        "decode_entropy_bits": {
+          "spearman": -0.5604,
+          "pearson": -0.5227
+        },
+        "decode_top64_share": {
+          "spearman": 0.6471,
+          "pearson": 0.5885
+        },
+        "prefill_gini": {
+          "spearman": 0.6727,
+          "pearson": 0.6324
+        },
+        "prefill_decode_r": {
+          "spearman": 0.4703,
+          "pearson": 0.5662
+        },
+        "is_full_attention": {
+          "spearman": -0.0765,
+          "pearson": -0.0993
+        }
+      }
+    },
+    "IQ2_M": {
+      "up_bpw": {
+        "layer_depth": {
+          "spearman": 0.6649,
+          "pearson": 0.6701
+        },
+        "decode_gini": {
+          "spearman": 0.5269,
+          "pearson": 0.5363
+        },
+        "decode_entropy_bits": {
+          "spearman": -0.5314,
+          "pearson": -0.5517
+        },
+        "decode_top64_share": {
+          "spearman": 0.5895,
+          "pearson": 0.5853
+        },
+        "prefill_gini": {
+          "spearman": 0.7106,
+          "pearson": 0.697
+        },
+        "prefill_decode_r": {
+          "spearman": 0.4494,
+          "pearson": 0.4404
+        },
+        "is_full_attention": {
+          "spearman": 0.0107,
+          "pearson": 0.0115
+        }
+      },
+      "down_bpw": {
+        "layer_depth": {
+          "spearman": 0.7051,
+          "pearson": 0.6422
+        },
+        "decode_gini": {
+          "spearman": 0.6137,
+          "pearson": 0.4441
+        },
+        "decode_entropy_bits": {
+          "spearman": -0.6223,
+          "pearson": -0.4717
+        },
+        "decode_top64_share": {
+          "spearman": 0.7112,
+          "pearson": 0.5523
+        },
+        "prefill_gini": {
+          "spearman": 0.5923,
+          "pearson": 0.4974
+        },
+        "prefill_decode_r": {
+          "spearman": 0.3826,
+          "pearson": 0.5273
+        },
+        "is_full_attention": {
+          "spearman": -0.0439,
+          "pearson": -0.1316
+        }
+      },
+      "mean_bpw": {
+        "layer_depth": {
+          "spearman": 0.7603,
+          "pearson": 0.7431
+        },
+        "decode_gini": {
+          "spearman": 0.618,
+          "pearson": 0.5745
+        },
+        "decode_entropy_bits": {
+          "spearman": -0.6252,
+          "pearson": -0.5953
+        },
+        "decode_top64_share": {
+          "spearman": 0.7067,
+          "pearson": 0.6466
+        },
+        "prefill_gini": {
+          "spearman": 0.7502,
+          "pearson": 0.7235
+        },
+        "prefill_decode_r": {
+          "spearman": 0.4921,
+          "pearson": 0.5189
+        },
+        "is_full_attention": {
+          "spearman": -0.01,
+          "pearson": -0.0286
+        }
+      }
+    },
+    "IQ3_XXS": {
+      "up_bpw": {
+        "layer_depth": {
+          "spearman": 0.6856,
+          "pearson": 0.6861
+        },
+        "decode_gini": {
+          "spearman": 0.595,
+          "pearson": 0.6105
+        },
+        "decode_entropy_bits": {
+          "spearman": -0.592,
+          "pearson": -0.5973
+        },
+        "decode_top64_share": {
+          "spearman": 0.6282,
+          "pearson": 0.6035
+        },
+        "prefill_gini": {
+          "spearman": 0.6071,
+          "pearson": 0.6666
+        },
+        "prefill_decode_r": {
+          "spearman": 0.1903,
+          "pearson": 0.1489
+        },
+        "is_full_attention": {
+          "spearman": -0.054,
+          "pearson": -0.0383
+        }
+      },
+      "down_bpw": {
+        "layer_depth": {
+          "spearman": 0.5294,
+          "pearson": 0.5745
+        },
+        "decode_gini": {
+          "spearman": 0.4078,
+          "pearson": 0.3783
+        },
+        "decode_entropy_bits": {
+          "spearman": -0.4078,
+          "pearson": -0.4402
+        },
+        "decode_top64_share": {
+          "spearman": 0.4722,
+          "pearson": 0.5282
+        },
+        "prefill_gini": {
+          "spearman": 0.4984,
+          "pearson": 0.469
+        },
+        "prefill_decode_r": {
+          "spearman": 0.4722,
+          "pearson": 0.5178
+        },
+        "is_full_attention": {
+          "spearman": 0.0533,
+          "pearson": 0.0953
+        }
+      },
+      "mean_bpw": {
+        "layer_depth": {
+          "spearman": 0.726,
+          "pearson": 0.7452
+        },
+        "decode_gini": {
+          "spearman": 0.602,
+          "pearson": 0.6033
+        },
+        "decode_entropy_bits": {
+          "spearman": -0.5984,
+          "pearson": -0.6218
+        },
+        "decode_top64_share": {
+          "spearman": 0.6614,
+          "pearson": 0.6657
+        },
+        "prefill_gini": {
+          "spearman": 0.6718,
+          "pearson": 0.6839
+        },
+        "prefill_decode_r": {
+          "spearman": 0.4074,
+          "pearson": 0.3383
+        },
+        "is_full_attention": {
+          "spearman": 0.0404,
+          "pearson": 0.0157
+        }
+      }
+    }
+  },
+  "simulated_vram_budget_coverage_mxfp4_counts": {
+    "IQ2_XS": [
+      {
+        "budget_gib": 10.0,
+        "uniform_k_per_layer": 198,
+        "cov_naive_id_0_k": 38.68,
+        "cov_uniform_k_prefill_map": 50.17,
+        "cov_uniform_k_decode_map_insample": 78.92,
+        "cov_global_decode_hits_insample": 79.49,
+        "global_hits_experts_fit": 5605,
+        "cov_byte_density_insample": 79.75,
+        "byte_density_experts_fit": 5696,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      },
+      {
+        "budget_gib": 12.0,
+        "uniform_k_per_layer": 238,
+        "cov_naive_id_0_k": 46.68,
+        "cov_uniform_k_prefill_map": 58.13,
+        "cov_uniform_k_decode_map_insample": 84.97,
+        "cov_global_decode_hits_insample": 85.67,
+        "global_hits_experts_fit": 6733,
+        "cov_byte_density_insample": 85.86,
+        "byte_density_experts_fit": 6813,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      },
+      {
+        "budget_gib": 14.0,
+        "uniform_k_per_layer": 277,
+        "cov_naive_id_0_k": 53.78,
+        "cov_uniform_k_prefill_map": 65.41,
+        "cov_uniform_k_decode_map_insample": 89.59,
+        "cov_global_decode_hits_insample": 90.52,
+        "global_hits_experts_fit": 7862,
+        "cov_byte_density_insample": 90.65,
+        "byte_density_experts_fit": 7935,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      },
+      {
+        "budget_gib": 16.0,
+        "uniform_k_per_layer": 317,
+        "cov_naive_id_0_k": 62.13,
+        "cov_uniform_k_prefill_map": 72.67,
+        "cov_uniform_k_decode_map_insample": 93.24,
+        "cov_global_decode_hits_insample": 94.21,
+        "global_hits_experts_fit": 8985,
+        "cov_byte_density_insample": 94.29,
+        "byte_density_experts_fit": 9040,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      },
+      {
+        "budget_gib": 18.0,
+        "uniform_k_per_layer": 357,
+        "cov_naive_id_0_k": 70.59,
+        "cov_uniform_k_prefill_map": 80.23,
+        "cov_uniform_k_decode_map_insample": 95.95,
+        "cov_global_decode_hits_insample": 96.85,
+        "global_hits_experts_fit": 10085,
+        "cov_byte_density_insample": 96.9,
+        "byte_density_experts_fit": 10135,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      },
+      {
+        "budget_gib": 20.0,
+        "uniform_k_per_layer": 396,
+        "cov_naive_id_0_k": 77.6,
+        "cov_uniform_k_prefill_map": 86.53,
+        "cov_uniform_k_decode_map_insample": 97.82,
+        "cov_global_decode_hits_insample": 98.61,
+        "global_hits_experts_fit": 11187,
+        "cov_byte_density_insample": 98.62,
+        "byte_density_experts_fit": 11215,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      }
+    ],
+    "IQ2_XXS": [
+      {
+        "budget_gib": 10.0,
+        "uniform_k_per_layer": 225,
+        "cov_naive_id_0_k": 43.98,
+        "cov_uniform_k_prefill_map": 55.66,
+        "cov_uniform_k_decode_map_insample": 83.16,
+        "cov_global_decode_hits_insample": 83.71,
+        "global_hits_experts_fit": 6347,
+        "cov_byte_density_insample": 83.78,
+        "byte_density_experts_fit": 6373,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      },
+      {
+        "budget_gib": 12.0,
+        "uniform_k_per_layer": 270,
+        "cov_naive_id_0_k": 52.48,
+        "cov_uniform_k_prefill_map": 64.14,
+        "cov_uniform_k_decode_map_insample": 88.84,
+        "cov_global_decode_hits_insample": 89.56,
+        "global_hits_experts_fit": 7615,
+        "cov_byte_density_insample": 89.61,
+        "byte_density_experts_fit": 7640,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      },
+      {
+        "budget_gib": 14.0,
+        "uniform_k_per_layer": 315,
+        "cov_naive_id_0_k": 61.78,
+        "cov_uniform_k_prefill_map": 72.3,
+        "cov_uniform_k_decode_map_insample": 93.08,
+        "cov_global_decode_hits_insample": 93.92,
+        "global_hits_experts_fit": 8883,
+        "cov_byte_density_insample": 93.95,
+        "byte_density_experts_fit": 8902,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      },
+      {
+        "budget_gib": 16.0,
+        "uniform_k_per_layer": 361,
+        "cov_naive_id_0_k": 71.27,
+        "cov_uniform_k_prefill_map": 80.83,
+        "cov_uniform_k_decode_map_insample": 96.17,
+        "cov_global_decode_hits_insample": 96.96,
+        "global_hits_experts_fit": 10141,
+        "cov_byte_density_insample": 96.98,
+        "byte_density_experts_fit": 10157,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      },
+      {
+        "budget_gib": 18.0,
+        "uniform_k_per_layer": 406,
+        "cov_naive_id_0_k": 79.74,
+        "cov_uniform_k_prefill_map": 88.04,
+        "cov_uniform_k_decode_map_insample": 98.19,
+        "cov_global_decode_hits_insample": 98.85,
+        "global_hits_experts_fit": 11395,
+        "cov_byte_density_insample": 98.85,
+        "byte_density_experts_fit": 11406,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      },
+      {
+        "budget_gib": 20.0,
+        "uniform_k_per_layer": 451,
+        "cov_naive_id_0_k": 88.19,
+        "cov_uniform_k_prefill_map": 94.24,
+        "cov_uniform_k_decode_map_insample": 99.42,
+        "cov_global_decode_hits_insample": 99.77,
+        "global_hits_experts_fit": 12649,
+        "cov_byte_density_insample": 99.77,
+        "byte_density_experts_fit": 12656,
+        "note": "MXFP4 routing counts only (in-sample for Decode rank); NOT IQ2_XS re-measured routing"
+      }
+    ]
+  }
+}

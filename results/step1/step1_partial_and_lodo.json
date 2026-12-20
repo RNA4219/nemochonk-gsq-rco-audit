@@ -1,0 +1,90 @@
+{
+  "IQ2_XXS": {
+    "decode_gini": {
+      "raw_pearson": 0.3401,
+      "partial_pearson_given_depth": -0.4853,
+      "partial_spearman_given_depth": -0.2145
+    },
+    "decode_top64_share": {
+      "raw_pearson": 0.4614,
+      "partial_pearson_given_depth": -0.2812,
+      "partial_spearman_given_depth": -0.0467
+    },
+    "prefill_gini": {
+      "raw_pearson": 0.4673,
+      "partial_pearson_given_depth": -0.229,
+      "partial_spearman_given_depth": 0.1645
+    },
+    "prefill_decode_pearson_r": {
+      "raw_pearson": 0.6585,
+      "partial_pearson_given_depth": 0.6239,
+      "partial_spearman_given_depth": 0.6658
+    }
+  },
+  "IQ2_XS": {
+    "decode_gini": {
+      "raw_pearson": 0.51,
+      "partial_pearson_given_depth": -0.3493,
+      "partial_spearman_given_depth": -0.2713
+    },
+    "decode_top64_share": {
+      "raw_pearson": 0.5885,
+      "partial_pearson_given_depth": -0.2353,
+      "partial_spearman_given_depth": -0.104
+    },
+    "prefill_gini": {
+      "raw_pearson": 0.6324,
+      "partial_pearson_given_depth": -0.057,
+      "partial_spearman_given_depth": 0.0249
+    },
+    "prefill_decode_pearson_r": {
+      "raw_pearson": 0.5662,
+      "partial_pearson_given_depth": 0.5221,
+      "partial_spearman_given_depth": 0.3889
+    }
+  },
+  "IQ2_M": {
+    "decode_gini": {
+      "raw_pearson": 0.5745,
+      "partial_pearson_given_depth": -0.1648,
+      "partial_spearman_given_depth": -0.0814
+    },
+    "decode_top64_share": {
+      "raw_pearson": 0.6466,
+      "partial_pearson_given_depth": -0.0448,
+      "partial_spearman_given_depth": 0.0809
+    },
+    "prefill_gini": {
+      "raw_pearson": 0.7235,
+      "partial_pearson_given_depth": 0.2257,
+      "partial_spearman_given_depth": 0.2582
+    },
+    "prefill_decode_pearson_r": {
+      "raw_pearson": 0.5189,
+      "partial_pearson_given_depth": 0.4474,
+      "partial_spearman_given_depth": 0.4255
+    }
+  },
+  "IQ3_XXS": {
+    "decode_gini": {
+      "raw_pearson": 0.6033,
+      "partial_pearson_given_depth": -0.088,
+      "partial_spearman_given_depth": -0.0406
+    },
+    "decode_top64_share": {
+      "raw_pearson": 0.6657,
+      "partial_pearson_given_depth": 0.0117,
+      "partial_spearman_given_depth": 0.028
+    },
+    "prefill_gini": {
+      "raw_pearson": 0.6839,
+      "partial_pearson_given_depth": 0.098,
+      "partial_spearman_given_depth": 0.0944
+    },
+    "prefill_decode_pearson_r": {
+      "raw_pearson": 0.3383,
+      "partial_pearson_given_depth": 0.1626,
+      "partial_spearman_given_depth": 0.2885
+    }
+  }
+}

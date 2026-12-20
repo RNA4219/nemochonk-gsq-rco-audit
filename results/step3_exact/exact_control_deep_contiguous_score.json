@@ -1,0 +1,510 @@
+{
+  "total": 32,
+  "correct": 29,
+  "accuracy": 0.9062,
+  "truncated": 3,
+  "per_domain": {
+    "code": {
+      "n": 8,
+      "correct": 6,
+      "accuracy": 0.75,
+      "truncated": 2,
+      "mean_gen_tokens": 282.5
+    },
+    "en_math": {
+      "n": 8,
+      "correct": 8,
+      "accuracy": 1.0,
+      "truncated": 0,
+      "mean_gen_tokens": 196.0
+    },
+    "ja": {
+      "n": 8,
+      "correct": 7,
+      "accuracy": 0.875,
+      "truncated": 1,
+      "mean_gen_tokens": 177.4
+    },
+    "tools_official": {
+      "n": 8,
+      "correct": 8,
+      "accuracy": 1.0,
+      "truncated": 0,
+      "mean_gen_tokens": 62.2
+    }
+  },
+  "records": [
+    {
+      "task_id": "ja-belebele-00",
+      "domain": "ja",
+      "gen_len": 75,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "A",
+        "expected": "A"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose the option that is not appropriate. Text says piano unlike accordion no need to strike keys with force to produce volume. A contradicts. B supported minimize extra movements to reduce fatigue. C supported. D supported. Respond with the exact format 最終回答: A. Could just respond. Ensure no extra.[/THINK]最終回答: A</s>"
+    },
+    {
+      "task_id": "ja-belebele-01",
+      "domain": "ja",
+      "gen_len": 511,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "A",
+        "expected": "A"
+      },
+      "text_preview": "[THINK]I should respond in Japanese likely just final response. Should parse text: To increase volume accordion, move bellows strongly or quickly. Options A speed up playing, B play strongly, C reduce pressure, D reduce finger movement. Which most appropriate? Text says bellows strongly or quickly. A \"速度く弾く\" likely typo \"速く弾く\" = play quickly. B \"強く弾く\" = play strongly. Both could be, but question s"
+    },
+    {
+      "task_id": "ja-belebele-02",
+      "domain": "ja",
+      "gen_len": 38,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "B",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I will respond in Japanese, choose B. I'll respond with the exact final response format. Could just \"最終回答: B\". Ensure no extra.[/THINK]最終回答: B</s>"
+    },
+    {
+      "task_id": "ja-belebele-03",
+      "domain": "ja",
+      "gen_len": 512,
+      "truncated": true,
+      "correct": false,
+      "detail": {
+        "pred": "A",
+        "expected": "B"
+      },
+      "text_preview": "[THINK]I should respond in Japanese, choose most appropriate. Should parse text. Overscan cuts borders top bottom left right, subtitles too low may not fully display. Question possible problem converting movie to DVD. Option<LOCAL_PATH> image not fit whole screen\nB partially cut subtitles\nC image displayed whole screen\nD cut borders\nText explicitly: boundaries cut, subtitles if too low completely not disp"
+    },
+    {
+      "task_id": "ja-belebele-04",
+      "domain": "ja",
+      "gen_len": 57,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I will respond in Japanese, choose C. I'll respond with the exact final response format. User asks read text, British garrison at Bordentown. I'll respond with \"最終回答: C\". Could just that. Ensure no extra.[/THINK]最終回答: C</s>"
+    },
+    {
+      "task_id": "ja-belebele-05",
+      "domain": "ja",
+      "gen_len": 58,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "D",
+        "expected": "D"
+      },
+      "text_preview": "[THINK]I will respond in Japanese, choose D. Should carefully parse: handwritten draft signed by President John Hancock and Secretary Charles Thomson. Options D Charles Thomson. Must end exact \"最終回答: D\". Could just respond. Make sure no extra.[/THINK]最終回答: D</s>"
+    },
+    {
+      "task_id": "ja-belebele-06",
+      "domain": "ja",
+      "gen_len": 98,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "C",
+        "expected": "C"
+      },
+      "text_preview": "[THINK]I will respond in Japanese, likely just C with final format. Should analyze text: one copy sent to Washington July 6 read NY July 9; another arrived London Aug 10. Question among places where Dunlap broadside ultimately arrived. London. C. Must end \"最終回答: C\". Could concise explanation then final. Ensure exact.[/THINK]ダンラップ・ブロードサイドは、8月10日にロンドンに到着しました。\n\n最終回答: C</s>"
+    },
+    {
+      "task_id": "ja-belebele-07",
+      "domain": "ja",
+      "gen_len": 70,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "A",
+        "expected": "A"
+      },
+      "text_preview": "[THINK]I will respond in Japanese, choose A. Text: スタークの兵士たちは入植者�地の北端側フェンス沿いに�地を構えました。 Question where. A. I'll respond with the exact final response: A. Could just respond. Ensure no extra.[/THINK]最終回答: A</s>"
+    },
+    {
+      "task_id": "code-mbpp-11",
+      "domain": "code",
+      "gen_len": 512,
+      "truncated": true,
+      "correct": false,
+      "detail": {
+        "rc": 1,
+        "err": "  File \"/tmp/tmpmnfetkq1.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n"
+      },
+      "text_preview": "[THINK]I'll respond only code block. Should interpret remove first and last occurrence of given char from string. Example hello l -> heo. I'll implement clean self-contained. Should consider char not present, multiple occurrences. Remove first and last occurrence means find first and last, remove both. If only one occurrence? first and last same, remove one? likely yes. Could use indices. Function"
+    },
+    {
+      "task_id": "code-mbpp-12",
+      "domain": "code",
+      "gen_len": 137,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python function. Should interpret sort matrix ascending according sum rows. Clean self-contained. Could use sorted(matrix, key=sum). Should consider rows perhaps lists. Function name sort_matrix. Return only code. Include docstring perhaps. Ensure example. Cod<LOCAL_PATH> sort_matrix(matrix):\n    \"\"\"Sort rows ...\"\"\"\n    return sorted(matrix, key=sum)\n\nPotential issue"
+    },
+    {
+      "task_id": "code-mbpp-14",
+      "domain": "code",
+      "gen_len": 232,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should respond only code block. Should infer triangular prism volume formula. Example 10,8,6 -> 240. Common formula volume = (1/2 * base * height) * length? If base=10 height=8 length=6 gives 240: 0.5*10*8*6=240. Function find_Volume(base, height, length). Clean self-contained. Could include docstring. Return only code. Should consider triangular prism volume = 1/2 * base * height * lengt"
+    },
+    {
+      "task_id": "code-mbpp-16",
+      "domain": "code",
+      "gen_len": 370,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I should write a function returns true if input string contains sequences of lowercase letters joined with underscore and false otherwise. Should interpret regex likely ^[a-z]+(_[a-z]+)*$? \"contains sequences of lowercase letters joined with an underscore\" Could mean entire string consists lowercase words separated by underscores. Example aab_cbbbc true. Should clean self-contained. Use re."
+    },
+    {
+      "task_id": "code-mbpp-17",
+      "domain": "code",
+      "gen_len": 84,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python function clean self-contained. Should consider perimeter square side length. def square_perimeter(side_length): return 4 * side_length. Could include docstring? Only code. Ensure assert example works. No extra.[/THINK]```python\ndef square_perimeter(side_length):\n    \"\"\"Return the perimeter of a square with the given side length.\"\"\"\n    return 4 * side_len"
+    },
+    {
+      "task_id": "code-mbpp-18",
+      "domain": "code",
+      "gen_len": 229,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python function. Should understand task remove chars from first string which are present in second string. Example \"probasscurve\", \"pros\" -> remove p,r,o,s. I'll compute: p r o b a s s c u r v e. Remove p,r,o,s,s,r => b a c u v e = \"bacuve\". Yes. Clean self-contained function. Could use set and join. def remove_dirty_chars(first: str, second: str) -> str: return"
+    },
+    {
+      "task_id": "code-mbpp-19",
+      "domain": "code",
+      "gen_len": 184,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      },
+      "text_preview": "[THINK]I'll respond only code block Python self-contained function. Should infer name test_duplicate, accepts array integers, returns bool duplicates. Clean. Could use len(set(arr)) != len(arr). Include assert example? User asks function, required interface example. I can provide def test_duplicate(arr): return len(arr) != len(set(arr)). Perhaps type hints. Self-contained. Only code. Ensure no ext"
+    },
+    {
+      "task_id": "code-mbpp-20",
+      "domain": "code",
+      "gen_len": 512,
+      "truncated": true,
+      "correct": false,
+      "detail": {
+        "rc": 1,
+        "err": "                                                                                                                                        ^\nSyntaxError: unterminated string literal (detected at line 1)\n"
+      },
+      "text_preview": "[THINK]I should solve. Should infer woodball? Task \"check if given number is woodball or not\" example is_woodall(383)==True. Should know definition. Woodall numbers: numbers of form n*2^k -1? Woodall numbers W_n = n*2^n -1. 383 = 3*2^8? Wait 383 = 3*128 -1 = 383, n? Woodall number W_n = n 2^n -1. 383 = 3*2^7? 3*128 -1 =383, but n=3 gives 3*8-1=23. Hmm 383 = 3*2^7 -1, not standard? I'll recall Wood"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-00",
+      "domain": "en_math",
+      "gen_len": 156,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "18",
+        "expected": "18"
+      },
+      "text_preview": "[THINK]I'll solve step by step. 16 eggs/day, eats 3, bakes with 4, remainder 16-3-4=9. Sells 9 at $2 = $18. I'll end with a single line Final Answer: 18. Could concise steps. Ensure no dollar sign in number? Format strictly number. Respond 18.[/THINK]1. Janet collects **16 eggs** per day.\n2. She uses **3 eggs** for breakfast and **4 eggs** for muffins.\n3. Eggs remaining: \\(16 - 3 - 4 = 9\\).\n4. She"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-01",
+      "domain": "en_math",
+      "gen_len": 107,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "3",
+        "expected": "3"
+      },
+      "text_preview": "[THINK]I'll respond step by step and end with the exact final answer. Robe takes 2 blue, half that much white = 1. Total 3. Keep it concise. Ensure final line Final Answer: 3. Could explain.[/THINK]1. The robe uses **2 bolts** of blue fiber.\n2. It uses half that amount of white fiber: \\(2 \\div 2 = 1\\) bolt.\n3. Total: \\(2 + 1 = 3\\) bolts.\n\nFinal Answer: 3</s>"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-02",
+      "domain": "en_math",
+      "gen_len": 368,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "70000",
+        "expected": "70000"
+      },
+      "text_preview": "[THINK]I'll solve. Should carefully interpret. Buys 80k, repairs 50k total cost 130k. Repairs increased value by 150%. Ambiguity: increased value of house by 150% means value after repairs = original value * (1+1.5) = 80k*2.5=200k. Profit = 200k - 130k = 70k. Alternative some might interpret increase by 150% of repairs? Standard GSM8K problem likely answer 70000. I'll step by step concise. End exa"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-03",
+      "domain": "en_math",
+      "gen_len": 130,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "540",
+        "expected": "540"
+      },
+      "text_preview": "[THINK]I'll respond step by step and end with the exact final answer. Compute 3 sprints *3 times=9 sprints, 60m each =540. Should be concise. Ensure final line Final Answer: 540. Could explain 3*3=9, 9*60=540. No units in answer? Strict number. Good.[/THINK]1. James runs 3 sprints, 3 times a week: \\(3 \\times 3 = 9\\) sprints.\n2. Each sprint is 60 meters: \\(9 \\times 60 = 540\\) meters.\n\nFinal Answer:"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-04",
+      "domain": "en_math",
+      "gen_len": 177,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "20",
+        "expected": "20"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Each chicken 3 cups/day, 20 chickens =>60 cups. Morning 15 afternoon25 total40. Final 20 cups. I'll end with the exact final answer line. Could explain. Ensure no trick: three separate meals, each chicken three cups total. 20*3=60. 60-(15+25)=20. Respond.[/THINK]1. Wendi has 20 chickens, and each chicken needs 3 cups of feed per da<LOCAL_PATH>   \\[\n   20 \\times 3 = 60 \\text{"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-05",
+      "domain": "en_math",
+      "gen_len": 201,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "64",
+        "expected": "64"
+      },
+      "text_preview": "[THINK]I'll solve step by step. Should interpret every second glass costs 60% price. 16 glasses, pairs: first $5, second $3. 8 pairs = 8*(5+3)=64. Final Answer: 64. Perhaps dollar? Strict number. Provide concise steps. Ensure no ambiguity. 16/2=8 pairs. Each pair 5+0.6*5=8. Total 64. End exact.[/THINK]1. Every second glass costs \\(60\\%\\) of \\$5:  \n   \\[\n   0.60 \\times 5 = \\$3\n   \\]\n\n2. Each pair o"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-06",
+      "domain": "en_math",
+      "gen_len": 134,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "260",
+        "expected": "260"
+      },
+      "text_preview": "[THINK]I'll solve step by step and end exact. Seattle 20. Charleston 4*20=80. Toulouse twice Charleston=160. Total 20+80+160=260. I'll respond concise with steps. Ensure final line Final Answer: 260.[/THINK]1. Seattle has **20 sheep**.\n2. Charleston has 4 times as many: \\(4 \\times 20 = 80\\) sheep.\n3. Toulouse has twice as many as Charleston: \\(2 \\times 80 = 160\\) sheep.\n4. Together, they have \\(20"
+    },
+    {
+      "task_id": "en_math-gsm8k-test-07",
+      "domain": "en_math",
+      "gen_len": 295,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred": "160",
+        "expected": "160"
+      },
+      "text_preview": "[THINK]I'll solve. Should parse typo \"How load\" likely long. 200 GB file, 2 GB/min. 40% way through = 80 GB downloaded, takes 40 min. Restart 20 min. Then restart from beginning, full 200 GB at 2 GB/min =100 min. Total 40+20+100=160 min. Could alternative total download time including initial partial? Yes 160. I'll step by step concise and final line exact. Ensure no extra after. Could mention 40%"
+    },
+    {
+      "task_id": "tools_official-00",
+      "domain": "tools_official",
+      "gen_len": 70,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "get_weather",
+        "pred_args": {
+          "city": "Sapporo",
+          "unit": "celsius"
+        },
+        "exp_name": "get_weather",
+        "exp_args": {
+          "city": "Sapporo",
+          "unit": "celsius"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user request check weather in Sapporo celsius. Should use get_weather tool. I have tool. Should call with city Sapporo unit celsius. Then respond based on result. I'll call.[/THINK][TOOL_CALLS]get_weather[ARGS]{\"city\": \"Sapporo\", \"unit\": \"celsius\"}</s>"
+    },
+    {
+      "task_id": "tools_official-01",
+      "domain": "tools_official",
+      "gen_len": 57,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "get_weather",
+        "pred_args": {
+          "city": "Seattle",
+          "unit": "fahrenheit"
+        },
+        "exp_name": "get_weather",
+        "exp_args": {
+          "city": "Seattle",
+          "unit": "fahrenheit"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user current weather Seattle fahrenheit. Should use get_weather tool. I have tool. Call with city Seattle unit fahrenheit. Then respond based result.[/THINK][TOOL_CALLS]get_weather[ARGS]{\"city\": \"Seattle\", \"unit\": \"fahrenheit\"}</s>"
+    },
+    {
+      "task_id": "tools_official-02",
+      "domain": "tools_official",
+      "gen_len": 66,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "get_weather",
+        "pred_args": {
+          "city": "Zurich",
+          "unit": "celsius"
+        },
+        "exp_name": "get_weather",
+        "exp_args": {
+          "city": "Zurich",
+          "unit": "celsius"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user weather Zurich celsius. Should use get_weather tool. Should call with city Zurich unit celsius. Then respond based on tool output. I have no actual output yet. I'll call.[/THINK][TOOL_CALLS]get_weather[ARGS]{\"city\": \"Zurich\", \"unit\": \"celsius\"}</s>"
+    },
+    {
+      "task_id": "tools_official-03",
+      "domain": "tools_official",
+      "gen_len": 64,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "get_weather",
+        "pred_args": {
+          "city": "Austin",
+          "unit": "fahrenheit"
+        },
+        "exp_name": "get_weather",
+        "exp_args": {
+          "city": "Austin",
+          "unit": "fahrenheit"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user request get weather forecast Austin fahrenheit. Should use get_weather tool. I have tool. Should call with city Austin unit fahrenheit. Then respond based on result. I'll call.[/THINK][TOOL_CALLS]get_weather[ARGS]{\"city\": \"Austin\", \"unit\": \"fahrenheit\"}</s>"
+    },
+    {
+      "task_id": "tools_official-04",
+      "domain": "tools_official",
+      "gen_len": 75,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "convert_currency",
+        "pred_args": {
+          "amount": 250,
+          "from_currency": "USD",
+          "to_currency": "JPY"
+        },
+        "exp_name": "convert_currency",
+        "exp_args": {
+          "amount": 250,
+          "from_currency": "USD",
+          "to_currency": "JPY"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to respond to user convert 250 USD to JPY. Should use tool convert_currency. Should call with amount 250 from USD to JPY. Then respond with result. I have no actual tool output yet. I'll call.[/THINK][TOOL_CALLS]convert_currency[ARGS]{\"amount\": 250, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}</s>"
+    },
+    {
+      "task_id": "tools_official-05",
+      "domain": "tools_official",
+      "gen_len": 71,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "convert_currency",
+        "pred_args": {
+          "amount": 1200,
+          "from_currency": "EUR",
+          "to_currency": "GBP"
+        },
+        "exp_name": "convert_currency",
+        "exp_args": {
+          "amount": 1200,
+          "from_currency": "EUR",
+          "to_currency": "GBP"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need respond to user asking currency conversion 1200 EUR to GBP. I have tool convert_currency. I'll call it. Then respond with result. Should use exact amount 1200 from EUR to GBP.[/THINK][TOOL_CALLS]convert_currency[ARGS]{\"amount\": 1200, \"from_currency\": \"EUR\", \"to_currency\": \"GBP\"}</s>"
+    },
+    {
+      "task_id": "tools_official-06",
+      "domain": "tools_official",
+      "gen_len": 48,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "convert_currency",
+        "pred_args": {
+          "amount": 45.5,
+          "from_currency": "CAD",
+          "to_currency": "USD"
+        },
+        "exp_name": "convert_currency",
+        "exp_args": {
+          "amount": 45.5,
+          "from_currency": "CAD",
+          "to_currency": "USD"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to use the convert_currency tool. Amount 45.5 from CAD to USD.[/THINK][TOOL_CALLS]convert_currency[ARGS]{\"amount\": 45.5, \"from_currency\": \"CAD\", \"to_currency\": \"USD\"}</s>"
+    },
+    {
+      "task_id": "tools_official-07",
+      "domain": "tools_official",
+      "gen_len": 47,
+      "truncated": false,
+      "correct": true,
+      "detail": {
+        "pred_name": "convert_currency",
+        "pred_args": {
+          "amount": 80000,
+          "from_currency": "JPY",
+          "to_currency": "EUR"
+        },
+        "exp_name": "convert_currency",
+        "exp_args": {
+          "amount": 80000,
+          "from_currency": "JPY",
+          "to_currency": "EUR"
+        },
+        "name_ok": true,
+        "args_ok": true
+      },
+      "text_preview": "[THINK]I need to use the convert_currency tool. Amount 80000 from JPY to EUR.[/THINK][TOOL_CALLS]convert_currency[ARGS]{\"amount\": 80000, \"from_currency\": \"JPY\", \"to_currency\": \"EUR\"}</s>"
+    }
+  ]
+}

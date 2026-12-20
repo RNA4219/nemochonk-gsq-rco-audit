@@ -1,0 +1,34 @@
+{
+  "tag": "mtp_n3",
+  "mean_pp_tps": 410.37,
+  "mean_tg_tps": 30.38,
+  "results": [
+    {
+      "task_id": "ja-belebele-00",
+      "domain": "ja",
+      "wall_s": 6.753,
+      "pp_tps": 199.7,
+      "tg_tps": 24.17,
+      "draft_n": 177,
+      "draft_n_accepted": 67
+    },
+    {
+      "task_id": "code-mbpp-11",
+      "domain": "code",
+      "wall_s": 4.805,
+      "pp_tps": 283.19,
+      "tg_tps": 28.28,
+      "draft_n": 156,
+      "draft_n_accepted": 73
+    },
+    {
+      "task_id": "tools_official-00",
+      "domain": "tools_official",
+      "wall_s": 3.874,
+      "pp_tps": 748.21,
+      "tg_tps": 38.69,
+      "draft_n": 117,
+      "draft_n_accepted": 88
+    }
+  ]
+}
