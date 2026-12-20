@@ -298,7 +298,7 @@ def fig6_cache_sweep(out_dir: pathlib.Path, out_figs: pathlib.Path):
     # Plot WDDM spill outlier
     xs_sp = [p for p in xs_pts if p[4]][0]
     ax.scatter([xs_sp[1]], [xs_sp[2]], color="#DC2626", marker="X", s=95, zorder=5,
-               label="IQ2_XS 16 GiB (WDDM spill: +1.06 GB RAM)")
+               label="IQ2_XS 16 GiB (WDDM spill: +1.03 GiB RAM)")
     # Plot IQ2_XXS
     ax.plot([p[1] for p in xxs_pts], [p[2] for p in xxs_pts], "-s", color="#059669", linewidth=1.8, markersize=6,
             label="IQ2_XXS (suite effective tok/s, 29/32)")
